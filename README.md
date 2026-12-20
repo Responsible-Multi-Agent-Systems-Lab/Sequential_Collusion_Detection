@@ -141,7 +141,8 @@ carefully, the cartel that learned, the arms race, a summary, and a comparison c
 firms at desks sending sealed envelopes to a bid box, paddles raised for each bid, a gavel and a "sold" stamp, a red thread
 joining cartel members when the regulator's lens is on, a gallery of dials for our four detectors, a round-by-round graph of the
 bids and the alarm timeline (caught, missed, false alarm, not scored). Space pauses, the right arrow skips ahead, `Esc` stops,
-`F` is full screen, and `&scene=N` starts at scene N.
+`F` is full screen, and `&scene=N` starts at scene N. Add `&quick=1` (`http://localhost:8000/?demo=1&quick=1`) for a
+short version of about two minutes: the same markets played faster, five scenes and one closing summary.
 
 `http://localhost:8000/` is the interactive desk: run a market, scrub the tenders, switch on the regulator's lens, open every
 detector, play the cartel or the regulator, or compare auction rules. The tour markets are the best of 100 seeds for our

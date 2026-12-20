@@ -190,7 +190,7 @@ export default function Demo() {
 
   /** Play one story: open the market, stream the scores, run the tenders, narrate. */
   const playStory = useCallback(
-    async (story: TourStory, id: number, tenderMs: number, cues: { lensAt?: number; intro: string; mid?: { k: number; text: string; who?: Who }[]; outro: string }) => {
+    async (story: TourStory, id: number, tenderMs: number, cues: { lensAt?: number; outroMs?: number; intro: string; mid?: { k: number; text: string; who?: Who }[]; outro: string }) => {
       patch({ stage: "loading", market: null, lens: false, card: null, label: story.title });
       scoresRef.current = {};
       const params = withDefaults(story.params);
@@ -246,7 +246,7 @@ export default function Demo() {
         ctl.current.skip = false;
         patch({ k: n, phase: 1, shownT: n });
         say("Operator", cues.outro);
-        await sleep(10000, id);
+        await sleep(cues.outroMs ?? 10000, id);
       } finally {
         ctrl.abort();
       }
@@ -275,6 +275,7 @@ export default function Demo() {
     ctl.current.paused = false;
     ctl.current.skip = false;
     setView({ ...EMPTY, stage: "loading", log: [], sceneNo: 1 });
+    const quick = new URLSearchParams(window.location.search).get("quick") === "1";
     const from = Number(new URLSearchParams(window.location.search).get("scene")) || 1; // ?scene=N rehearses from scene N
     const story = (sid: string) => tour.stories.find((s) => s.id === sid)!;
     const ev = (a: { evasion_rate: number }) => a.evasion_rate;
@@ -284,6 +285,76 @@ export default function Demo() {
     const pct = (x: number) => `${(x * 100).toFixed(1)}%`;
     try {
       const sc = (n: number, tips: string[]) => patch({ sceneNo: n, tips });
+      if (quick) {
+        // ?quick=1: about two minutes. Same markets as the full demo, played faster, with one summary at the end.
+        patch({ scenes: 5 });
+        sc(1, ["Sealed envelopes go into the box; each paddle shows a bid as a share of the estimate.", "The dials in the gallery are our four detectors; a red lamp is an alarm.", "Gold paddle: the winner, when the gavel falls."]);
+        await playStory(story("honest"), id, 300, {
+          intro: "Twelve firms seal bids against the buyer's estimate. Nobody is colluding here.",
+          outro: "Honest market: none of our four detectors alarms. These stories are the best of 100 seeds, not typical.",
+          outroMs: 3500,
+        });
+        sc(2, ["Red desks joined by a thread are the hidden cartel, shown by the regulator's lens.", "The cartel agrees who wins; the rest bid just above.", "Watch the dials swing into the red from tender 10."]);
+        await playStory(story("caught"), id, 300, {
+          lensAt: 1,
+          intro: "Now a cartel: five firms agree who wins and the rest bid just above it.",
+          outro: "Caught: all four of our detectors alarm, the first at tender 10.",
+          outroMs: 3500,
+        });
+        sc(3, ["A cartel agent practised against our detectors.", "It tuned its inflation and cover gap to stay under the alarm line.", "Bars: share of fresh markets it evaded."]);
+        await showCard(
+          {
+            title: "A cartel that learns",
+            note: `${heldN} held-out markets, frozen regulator`,
+            rows: [
+              { label: "Default cartel evades all four", value: defaultEv, shown: pct(defaultEv), tone: "good" },
+              { label: "Learned cartel evades all four", value: learnedEv, shown: pct(learnedEv), tone: "bad" },
+            ],
+            foot: "simulation only; one scheme; proxy reward",
+          },
+          [{ who: "Regulator", text: `A cartel that practised on 500 markets evaded all four detectors on ${pct(learnedEv)} of ${heldN} fresh markets, against ${pct(defaultEv)} for the default cartel.`, hold: 6500 }],
+          id,
+        );
+        sc(4, ["The regulator retrains on the cartel's own markets.", "Evasion falls but does not reach zero.", "Five runs, original 5 by 5 grid."]);
+        await showCard(
+          {
+            title: "The arms race",
+            note: "5 runs, evasion of 60 fresh markets",
+            rows: [
+              { label: "Original regulator", value: 0.67, shown: "67%", tone: "bad" },
+              { label: "After first retraining", value: 0.51, shown: "51%", tone: "warn" },
+              { label: "After last retraining", value: 0.43, shown: "43%", tone: "warn" },
+              { label: "Default cartel (for scale)", value: 0.08, shown: "8%", tone: "good" },
+            ],
+            foot: "honest markets with no alarm fell from 87% to 68%: retraining costs false alarms",
+          },
+          [{ who: "Regulator", text: "When the regulator retrains on the cartel's markets, evasion falls from 67 to 43 percent over five runs, and honest markets raise more false alarms.", hold: 7500 }],
+          id,
+        );
+        sc(5, ["Tour markets are the best of 100 seeds, not typical.", "Held-out figures come from the locked simulation runs."]);
+        const qf = Object.values(story("caught").recorded.first_alarm_tender).filter((x): x is number => x !== null);
+        await showCard(
+          {
+            title: "Why our detectors hold up",
+            rows: [],
+            checks: [
+              { mark: "yes", text: "Honest market: none of our four alarms", value: "quiet" },
+              { mark: "yes", text: "Cover-bidding cartel: all four alarm", value: `tender ${qf.length ? Math.min(...qf) : WARMUP}` },
+              { mark: "yes", text: "Simulated markets: ours against the best published method", value: "0.848-0.864 vs 0.806" },
+              { mark: "yes", text: "Schemes held out of training (rotation, price fixing, complementary, cover bidding)", value: "AUC 0.92-0.96" },
+              { mark: "yes", text: "Honest markets of unseen sizes and spreads: false alarms stay low", value: "at most 7.5%" },
+            ],
+            foot: "tour markets are the best of 100 seeds for our detectors, not typical; simulation only",
+          },
+          [
+            { who: "Regulator", text: "On simulated markets our four detectors reach 0.848 to 0.864 against 0.806 for the best published method, with schemes held out of training and few false alarms on honest markets.", hold: 9000 },
+            { who: "Operator", text: "That is the Auction Desk: simulate, detect, attack and retrain. Everything you saw is interactive. Thank you.", hold: 3500 },
+          ],
+          id,
+        );
+        patch({ stage: "ended", market: null, card: null });
+        return;
+      }
       if (from <= 1) {
       sc(1, ["Sealed envelopes go into the box; each paddle shows a bid as a share of the estimate.", "The dials in the gallery are our four detectors; a red lamp is an alarm.", "Gold paddle: the winner, when the gavel falls."]);
       await playStory(story("honest"), id, 1600, {
@@ -813,7 +884,7 @@ function Scene({ view, scoresRef, ready, onStart }: { view: View; scoresRef: Rea
                   {ready ? (view.stage === "ended" ? "Play again" : "Start demo") : "Connecting..."}
                 </button>
               )}
-              <p className="hint">One click, then hands free (about 6 minutes). Space pauses, right arrow skips ahead, Esc stops, F is full screen.</p>
+              <p className="hint">One click, then hands free (about {new URLSearchParams(window.location.search).get("quick") === "1" ? 2 : 6} minutes). Space pauses, right arrow skips ahead, Esc stops, F is full screen.</p>
             </div>
           </div>
         )}
