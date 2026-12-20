@@ -29,7 +29,7 @@ SUBSETS = {
 PENALTIES = (0.01, 0.1, 1.0, 10.0)
 GRID = tuple((s, c) for s in SUBSETS for c in PENALTIES)  # grid order breaks ties
 
-# Frozen choice, set after the validation selection (see docs/experiment_log.md).
+# Frozen choice, set after the validation selection (validation split only).
 CHOSEN: tuple[str, float] | None = (
     "lit_dep",
     0.1,

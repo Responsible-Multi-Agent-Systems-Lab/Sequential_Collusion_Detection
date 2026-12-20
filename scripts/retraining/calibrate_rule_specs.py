@@ -1,4 +1,4 @@
-"""IMP-4: compare label-free statistics of simulated honest markets with the real tenders.
+"""Compare label-free statistics of simulated honest markets with the real tenders.
 
 python scripts/retraining/calibrate_rule_specs.py
 

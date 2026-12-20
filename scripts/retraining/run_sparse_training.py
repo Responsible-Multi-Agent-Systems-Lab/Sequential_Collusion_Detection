@@ -1,4 +1,4 @@
-"""IMP-2: detectors fitted on dense plus real-like sparse simulated markets.
+"""Detectors fitted on dense plus real-like sparse simulated markets.
 
 python scripts/retraining/run_sparse_training.py --stage guard --seeds 0-2
 python scripts/retraining/run_sparse_training.py --stage real --seeds 0-2     (only if the guard holds)

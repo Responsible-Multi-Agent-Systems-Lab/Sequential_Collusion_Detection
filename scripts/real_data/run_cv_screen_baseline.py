@@ -1,4 +1,4 @@
-"""IMP-7: the credited CV-screen baseline on the three real datasets (no fitting, no tuning).
+"""The credited CV-screen baseline on the three real datasets (no fitting, no tuning).
 
 python scripts/real_data/run_cv_screen_baseline.py
 

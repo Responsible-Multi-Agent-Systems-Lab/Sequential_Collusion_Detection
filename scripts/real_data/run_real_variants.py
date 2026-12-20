@@ -1,4 +1,4 @@
-"""IMP-1: variants of our detectors on the real windows (docs/experiment_log.md, IMP-1).
+"""Variants of our detectors on the real windows.
 
 python scripts/real_data/run_real_variants.py --note "approved by user <date>"
 
@@ -69,7 +69,7 @@ def main():
         json.dumps({"note": args.note, "results": results}, indent=1)
     )
     f = lambda m: f"{m['point']:.3f} [{m['ci'][0]:.3f}, {m['ci'][1]:.3f}]"  # noqa: E731
-    md = ["# IMP-1: variants of our detectors on real windows", "", f"note: {args.note}", ""]
+    md = ["# Variants of our detectors on real windows", "", f"note: {args.note}", ""]
     for ds, res in results.items():
         md += [f"## {ds}", "", "| detector | AUC |", "|---|---|"]
         designs = [k for k in res if "-" not in k]

@@ -1,7 +1,6 @@
 """Loader for the García Rodríguez et al. (2022) bid-level datasets and market windowing.
 
-The data is not part of the repository. Download and checksum are recorded in
-docs/experiment_log.md (D1); point ``REAL_DATA_DIR`` (or the ``data_dir`` argument) at the
+The data is not part of the repository. Download the supplementary files of the cited paper and point ``REAL_DATA_DIR`` (or the ``data_dir`` argument) at the
 extracted CSV folder.
 
 Only Japan, Italy and Brazil are supported: they have persistent firm IDs and a pre-tender

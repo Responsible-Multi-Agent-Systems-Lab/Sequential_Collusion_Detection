@@ -1,6 +1,6 @@
 """Tender-level leave-one-dataset-out (LODO) evaluation on the real bid data.
 
-Design (proposed in docs/design/real_data_design.md; frozen by ``design_hash``):
+Design (frozen by ``design_hash``):
   unit      one tender; label = ``tender_label`` (paper's thresholded tender label)
   screens   literature screens of the tender's own bids (``features.tender_screens``) + log
             number of bids

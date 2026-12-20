@@ -1,4 +1,4 @@
-"""Sliding-window markets on the real tenders (LIT-3 onwards, docs/experiment_log.md).
+"""Sliding-window markets on the real tenders .
 
 A window is ``window`` consecutive tenders with every firm that bids in them; its market
 features are scored by a simulator-trained detector, and each tender takes the score of the

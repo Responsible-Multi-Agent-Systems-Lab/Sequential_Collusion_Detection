@@ -6,7 +6,7 @@ Splits (each generated from its own seed stream, so no market appears in two spl
   validation  choose designs. In-distribution sets plus moderately shifted sizes/spreads.
   tuning_sparse / calib_sparse / validation_sparse   the same roles for real-like sparse markets
               (60-250 firms, 30 tenders, 2-15 % participation); no test counterpart exists.
-  tuning_italy / calib_italy / validation_italy, and the same with ``_japan`` (IMP-4): the same
+  tuning_italy / calib_italy / validation_italy, and the same with ``_japan``: the same
               roles for Italy-style (average-bid award) and Japan-style (price floor) markets;
               no test counterpart exists.
   test        locked. In-distribution, unseen sizes (6-7, 25-30), unseen spreads, and
@@ -40,9 +40,9 @@ VAL_SIZES = ((8, 9), (23, 24))
 VAL_SPREADS = ((0.04, 0.06), (0.18, 0.22))
 TEST_SIZES = ((6, 7), (25, 30))
 TEST_SPREADS = ((0.02, 0.04), (0.22, 0.30))
-# Real-like markets (IMP-2): many firms, few bidders per tender, 30 tenders (the real window).
+# Real-like markets: many firms, few bidders per tender, 30 tenders (the real window).
 SPARSE = MarketSpec(n_firms=((60, 250),), n_tenders=((30, 30),), participation=((0.02, 0.15),))
-# Italy-style (average-bid award) and Japan-style (price floor) markets (IMP-4). Parameters are
+# Italy-style (average-bid award) and Japan-style (price floor) markets. Parameters are
 # set from label-free statistics of the real tenders (scripts/calibrate_rule_specs.py).
 ITALY = SPARSE.with_(
     rule="average_bid",

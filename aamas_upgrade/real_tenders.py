@@ -1,8 +1,8 @@
 """Real tenders (Italy, Brazil, Japan) for the demo's "Real tenders" menu.
 
 Source: the supplementary data of Garcia Rodriguez, Rodriguez-Montequin, Ballesteros-Perez, Love and Signor (2022),
-Automation in Construction 133, 104047 (see docs/paper/licence_and_data.md: the article is reported CC BY-NC-ND
-4.0 by repositories; the licence of the supplementary file itself is not verified). The CSV files are read from
+Automation in Construction 133, 104047 (the licence of the supplementary file is not verified, so the data are not
+redistributed here). The CSV files are read from
 data/real/ in the repository (git-ignored: never committed, never published; the environment variable BIDRIG_REAL_DATA
 points elsewhere). Firm identifiers are the ones in the file.
 

@@ -9,7 +9,7 @@ import type { AgentPolicy, Market, Scores, Tour, TourStory } from "./types";
 
 /**
  * Hands-free demonstration: open the app with ?demo=1, press Start once, and the desk tells its own story.
- * Every market comes from the same backend as the desk; the figures on the cards are copied from docs/claims_table.md
+ * Every market comes from the same backend as the desk; the figures on the cards are copied from paper/claims_table.md
  * (claims 19, 25, 27) or read from the agent's own result file.
  */
 

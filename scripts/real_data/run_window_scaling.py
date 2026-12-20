@@ -1,10 +1,10 @@
-"""IMP-3: score the real tenders with shorter windows (see docs/experiment_log.md).
+"""Score the real tenders with shorter windows.
 
 python scripts/real_data/run_window_scaling.py --seeds 0-2
 
-Same pipeline as run_real_market_scoring.py with the window and step set on the command line. Ours use the IMP-2
+Same pipeline as run_real_market_scoring.py with the window and step set on the command line. Ours use the sparse-market
 pooled fits (mean tender AUC over seeds, seed-0 bootstrap); the nine published methods use the
-tuning seed-0 fit as in LIT-3. Writes results/real/window_scaling_<W>.json.
+tuning seed-0 fit as in run_real_market_scoring.py. Writes results/real/window_scaling_<W>.json.
 """
 
 import sys

@@ -1,4 +1,4 @@
-"""IMP-6: per-tender detector trained on simulated per-tender labels (docs/experiment_log.md).
+"""A per-tender detector trained on simulated per-tender labels.
 
 python scripts/retraining/run_tender_detector.py --stage sim  --seeds 0-1
 python scripts/retraining/run_tender_detector.py --stage real --seeds 0-1

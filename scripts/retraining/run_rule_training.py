@@ -1,11 +1,11 @@
-"""IMP-4: detectors trained with Italy-style and Japan-style simulated markets.
+"""Detectors trained with Italy-style and Japan-style simulated markets.
 
 python scripts/retraining/run_rule_training.py --stage build  --seeds 0-1
 python scripts/retraining/run_rule_training.py --stage guard  --seeds 0-1
 python scripts/retraining/run_rule_training.py --stage real   --seeds 0-1     (only if the guard holds)
 
-``pooled`` fits on ``tuning`` + ``tuning_sparse`` (IMP-2); ``rules`` adds ``tuning_italy`` and
-``tuning_japan`` (half-size splits). Never touches the test split. See docs/experiment_log.md.
+``pooled`` fits on ``tuning`` + ``tuning_sparse``; ``rules`` adds ``tuning_italy`` and
+``tuning_japan`` (half-size splits). Never touches the test split.
 """
 
 import sys

@@ -4,8 +4,8 @@ python scripts/tools/make_figures.py
 
 Inputs: results/locked/locked_1_full_gbm.json, results/benchmark/validation_v{1,2,3,3mono,4}.json,
 results/real/real_lodo_1.json, and results/old_env (copies of the old repo's
-new_detector_on_old_env and new_detector_recalibrated). Outputs: docs/figures/*.png, plus one CSV per figure in
-docs/figures/data/ (the table view of each chart).
+new_detector_on_old_env and new_detector_recalibrated). Outputs: figures/*.png, plus one CSV per figure in
+figures/data/ (the table view of each chart).
 
 Palette: the dataviz reference categorical slots 1-3 (validated all-pairs, light mode) plus a
 neutral gray for de-emphasised marks. Slot 3 (aqua) is below 3:1 contrast on white, so every
@@ -480,7 +480,8 @@ def main():
     fig_locked_precision(res)
     fig_validation_trace()
     fig_ablation()
-    fig_real()
+    if (RESULTS / "real" / "real_lodo_1.json").exists():  # real-data results are not shipped
+        fig_real()
     fig_old_env()
     print("\n".join(sorted(p.name for p in FIG.glob("*.png"))))
 

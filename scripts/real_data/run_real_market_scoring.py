@@ -2,7 +2,7 @@
 
 python scripts/real_data/run_real_market_scoring.py --note "approved by user <date>"
 
-Design (docs/experiment_log.md, LIT-3). Every detector is fitted on the simulated tuning split
+Design: every detector is fitted on the simulated tuning split
 (seed 0, fold ``all``) and its 5 % false-alarm threshold set on the simulated calib split. For each
 real dataset, sliding windows of WINDOW consecutive tenders (step STRIDE, all firms in the window)
 are turned into market features and scored. A tender takes the score of the window centred

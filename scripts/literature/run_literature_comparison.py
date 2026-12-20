@@ -2,7 +2,7 @@
 
 python scripts/literature/run_literature_comparison.py --tag lit_cmp_v1 --seeds 0-9
 
-Metrics (LIT-1 in docs/experiment_log.md): macro leave-one-mechanism-out AUC with CIs,
+Metrics: macro leave-one-mechanism-out AUC with CIs,
 worst-mechanism AUC, macro precision@10 %, macro true-positive rate and balanced accuracy at
 the 5 % false-alarm threshold, highest false-alarm rate on any honest set, and the paired
 macro-AUC difference to the reference. Writes results/literature/literature_comparison_<tag>.{json,md}.

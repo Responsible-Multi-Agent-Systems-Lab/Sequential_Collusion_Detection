@@ -1,4 +1,4 @@
-"""Helpers for retraining our detectors on pooled simulated splits and checking the cost (IMP-2/4).
+"""Helpers for retraining our detectors on pooled simulated splits and checking the cost.
 
 ``pool`` concatenates feature tables; ``macro_lomo`` and ``fa_all`` are the guard checks: macro
 leave-one-mechanism-out AUC on a target split and the highest honest-set false-alarm rate at the

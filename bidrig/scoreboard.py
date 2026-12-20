@@ -44,10 +44,13 @@ def sim_macro() -> dict[str, float]:
 def real_values() -> dict[tuple[str, str], float]:
     """Tender AUC per (method, country): published methods, our sparse-trained fits, the
     per-tender detector, and the credited CV screen."""
-    scoring = _load(RESULTS / "real" / "real_market_scoring_1.json")["results"]
-    sparse = _load(RESULTS / "retraining" / "sparse_training_real.json")
-    cv = _load(RESULTS / "real" / "cv_screen_baseline.json")
-    tender = _load(RESULTS / "retraining" / "tender_detector_real.json")
+    try:
+        scoring = _load(RESULTS / "real" / "real_market_scoring_1.json")["results"]
+        sparse = _load(RESULTS / "retraining" / "sparse_training_real.json")
+        cv = _load(RESULTS / "real" / "cv_screen_baseline.json")
+        tender = _load(RESULTS / "retraining" / "tender_detector_real.json")
+    except FileNotFoundError:  # the real-data results are not shipped with this repository
+        return {}
     vals = {}
     for c in COUNTRIES:
         vals[(CV_NAME, c)] = cv[c]["auc"]["point"]

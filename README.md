@@ -66,7 +66,7 @@ python scripts/benchmark/check_determinism.py            # the same seed gives i
 | Buyer's side: first price, average bid, price floor | `aamas_upgrade/buyer.py`, `aamas_upgrade/run_buyer.py` |
 | "Be the regulator" and "Why this score?" | `aamas_upgrade/regulate.py`, `aamas_upgrade/explain.py` |
 | Hands-free demo and its comparison cards | `aamas_upgrade/frontend_three/src/Demo.tsx`, `scripts/tools/make_demo_tour.py`, `scripts/tools/make_demo_compare.py` |
-| Real Italian tenders | `bidrig/realdata.py`, `scripts/real_data/run_real_lodo.py` (the data are not included) |
+| Real Italian tenders | `bidrig/realdata.py`, `scripts/real_data/run_real_lodo.py` (the data and their results are not included) |
 
 Every number in the paper is a row of `paper/claims_table.md`, with the file it came from.
 
@@ -129,8 +129,7 @@ from 67 % to 43 % on average over five runs. Both results are on simulated marke
 proxy reward; see `paper/claims_table.md` (claims 25 to 27) for the limits.
 
 **Real tenders.** On Italian tenders, scored at tender level with the dataset held out of training, adding pair features from other
-tenders improves on the literature-screen model by 0.144 AUC (95 % interval 0.078 to 0.234). Per-country, per-detector real-data
-results of every logged run are in `results/real/` and `results/retraining/`.
+tenders improves on the literature-screen model by 0.144 AUC (95 % interval 0.078 to 0.234).
 
 ## The demo
 
@@ -165,7 +164,7 @@ paper/               paper.tex, References.bib, aamas.cls, figures/, the compile
 - Our four detectors were renamed: `full_gbm` is `full_signal_boosting`, `previous` is `single_null_boosting`, `stat_auc` is
   `logistic_dependence` and `rl_screens` is `bandit_selected_boosting`. Saved results keep the old names; `bidrig/detectors/names.py`
   translates them.
-- No code licence has been chosen yet; add one before the repository is made public.
+- The code is released under the MIT licence (`LICENSE`); the paper in `paper/` is separate.
 
 ## The paper
 
