@@ -182,8 +182,8 @@ To rebuild it, open the folder as an Overleaf project (or run `pdflatex` and `bi
 
 ## Authors
 
-Lohit Vijayabaskar
-Tarun Pradeep Krishnamurthy
+Lohit Vijayabaskar,
+Tarun Pradeep Krishnamurthy,
 Jayati Deshmukh
 
 Birla Institute of Technology and
