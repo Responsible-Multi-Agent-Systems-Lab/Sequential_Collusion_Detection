@@ -190,7 +190,8 @@ export default function Demo() {
 
   /** Play one story: open the market, stream the scores, run the tenders, narrate. */
   const playStory = useCallback(
-    async (story: TourStory, id: number, tenderMs: number, cues: { lensAt?: number; outroMs?: number; intro: string; mid?: { k: number; text: string; who?: Who }[]; outro: string }) => {
+    async (story: TourStory, id: number, tenderMs: number, cues: { lensAt?: number; outroMs?: number; budgetMs?: number; intro: string; mid?: { k: number; text: string; who?: Who }[]; outro: string }) => {
+      const t0 = performance.now(); // with budgetMs the whole story (loading, tenders, closing caption) is paced to fit it
       patch({ stage: "loading", market: null, lens: false, card: null, label: story.title });
       scoresRef.current = {};
       const params = withDefaults(story.params);
@@ -216,21 +217,22 @@ export default function Demo() {
             patch({ lens: true });
             say("Regulator", "Regulator's lens on: red desks, joined by a thread, are the cartel's members. The detectors never see this; only we do.");
           }
+          const tm = cues.budgetMs ? Math.max(110, (cues.budgetMs - (cues.outroMs ?? 10000) - (performance.now() - t0)) / (n - k)) : tenderMs;
           let last = performance.now();
           let el = 0;
-          while (el < tenderMs) {
+          while (el < tm) {
             await new Promise((r) => requestAnimationFrame(() => r(null)));
             guard(id);
             const now = performance.now();
             if (!ctl.current.paused) el += now - last;
             last = now;
-            const ph = el / tenderMs;
+            const ph = el / tm;
             // hold just before the evaluation until the scores of this tender have arrived
             if (ph >= EVAL_AT - 0.01 && k + 1 >= WARMUP && !scoresRef.current[k + 1] && !ctl.current.skip) {
-              el = tenderMs * (EVAL_AT - 0.01);
+              el = tm * (EVAL_AT - 0.01);
             }
-            if (ctl.current.skip) el = tenderMs;
-            setView((v) => ({ ...v, k, phase: clamp(el / tenderMs), shownT: el / tenderMs >= EVAL_AT ? k + 1 : k }));
+            if (ctl.current.skip) el = tm;
+            setView((v) => ({ ...v, k, phase: clamp(el / tm), shownT: el / tm >= EVAL_AT ? k + 1 : k }));
           }
           const sc = scoresRef.current[k + 1];
           if (sc) {
@@ -286,51 +288,44 @@ export default function Demo() {
     try {
       const sc = (n: number, tips: string[]) => patch({ sceneNo: n, tips });
       if (quick) {
-        // ?quick=1: about two minutes. Same markets as the full demo, played faster, with one summary at the end.
+        // ?quick=1: the same stories as the full demo, paced to a clock. Honest market 30 s and a 10 s result slide, so the
+        // presenter can explain; then about 90 s for the cartel stories (the first gets the most time) and a closing result.
         patch({ scenes: 5 });
         sc(1, ["Sealed envelopes go into the box; each paddle shows a bid as a share of the estimate.", "The dials in the gallery are our four detectors; a red lamp is an alarm.", "Gold paddle: the winner, when the gavel falls."]);
-        await playStory(story("honest"), id, 300, {
+        await playStory(story("honest"), id, 0, {
+          budgetMs: 30000,
+          outroMs: 1500,
           intro: "Twelve firms seal bids against the buyer's estimate. Nobody is colluding here.",
-          outro: "Honest market: none of our four detectors alarms. These stories are the best of 100 seeds, not typical.",
-          outroMs: 3500,
+          outro: "Honest market: none of our four detectors alarms.",
         });
+        {
+          const c = compareCard("honest", "This market against published methods");
+          await showCard(c.card, [{ who: "Regulator", text: `On this honest market our four average ${Math.round(c.ours * 100)}% correct. The published methods shown are no better, and some raise false alarms.`, hold: 10000 }], id, []);
+        }
         sc(2, ["Red desks joined by a thread are the hidden cartel, shown by the regulator's lens.", "The cartel agrees who wins; the rest bid just above.", "Watch the dials swing into the red from tender 10."]);
-        await playStory(story("caught"), id, 300, {
-          lensAt: 1,
-          intro: "Now a cartel: five firms agree who wins and the rest bid just above it.",
+        await playStory(story("caught"), id, 0, {
+          budgetMs: 32000,
+          outroMs: 2500,
+          lensAt: 2,
+          intro: "Now a cartel. Five of these twelve firms agreed in secret who should win and the rest bid just above it: cover bidding.",
           outro: "Caught: all four of our detectors alarm, the first at tender 10.",
-          outroMs: 3500,
         });
-        sc(3, ["A cartel agent practised against our detectors.", "It tuned its inflation and cover gap to stay under the alarm line.", "Bars: share of fresh markets it evaded."]);
-        await showCard(
-          {
-            title: "A cartel that learns",
-            note: `${heldN} held-out markets, frozen regulator`,
-            rows: [
-              { label: "Default cartel evades all four", value: defaultEv, shown: pct(defaultEv), tone: "good" },
-              { label: "Learned cartel evades all four", value: learnedEv, shown: pct(learnedEv), tone: "bad" },
-            ],
-            foot: "simulation only; one scheme; proxy reward",
-          },
-          [{ who: "Regulator", text: `A cartel that practised on 500 markets evaded all four detectors on ${pct(learnedEv)} of ${heldN} fresh markets, against ${pct(defaultEv)} for the default cartel.`, hold: 6500 }],
-          id,
-        );
-        sc(4, ["The regulator retrains on the cartel's own markets.", "Evasion falls but does not reach zero.", "Five runs, original 5 by 5 grid."]);
-        await showCard(
-          {
-            title: "The arms race",
-            note: "5 runs, evasion of 60 fresh markets",
-            rows: [
-              { label: "Original regulator", value: 0.67, shown: "67%", tone: "bad" },
-              { label: "After first retraining", value: 0.51, shown: "51%", tone: "warn" },
-              { label: "After last retraining", value: 0.43, shown: "43%", tone: "warn" },
-              { label: "Default cartel (for scale)", value: 0.08, shown: "8%", tone: "good" },
-            ],
-            foot: "honest markets with no alarm fell from 87% to 68%: retraining costs false alarms",
-          },
-          [{ who: "Regulator", text: "When the regulator retrains on the cartel's markets, evasion falls from 67 to 43 percent over five runs, and honest markets raise more false alarms.", hold: 7500 }],
-          id,
-        );
+        sc(3, ["A smaller cartel with tiny inflation and tiny cover gaps.", "Quiet cartels are harder to see.", "Alarms may still come, later."]);
+        await playStory(story("evades"), id, 0, {
+          budgetMs: 16000,
+          outroMs: 1500,
+          lensAt: 1,
+          intro: "The same scheme, done carefully: three firms, almost no inflation.",
+          outro: "Our four detectors still alarm here; this scheme can slip past on other seeds.",
+        });
+        sc(4, ["A cartel agent practised against our detectors.", "It tuned its inflation and cover gap to stay under the alarm line.", "This is one of its markets."]);
+        await playStory(story("learned"), id, 0, {
+          budgetMs: 16000,
+          outroMs: 1500,
+          lensAt: 1,
+          intro: `A cartel that practised on 500 markets evaded all four detectors on ${pct(learnedEv)} of ${heldN} fresh markets, against ${pct(defaultEv)} for the default cartel.`,
+          outro: "This one market was caught; most of the 68 percent were not.",
+        });
         sc(5, ["Tour markets are the best of 100 seeds, not typical.", "Held-out figures come from the locked simulation runs."]);
         const qf = Object.values(story("caught").recorded.first_alarm_tender).filter((x): x is number => x !== null);
         await showCard(
@@ -340,6 +335,7 @@ export default function Demo() {
             checks: [
               { mark: "yes", text: "Honest market: none of our four alarms", value: "quiet" },
               { mark: "yes", text: "Cover-bidding cartel: all four alarm", value: `tender ${qf.length ? Math.min(...qf) : WARMUP}` },
+              { mark: "yes", text: "Careful cartel, tiny inflation: all four still alarm", value: "caught" },
               { mark: "yes", text: "Simulated markets: ours against the best published method", value: "0.848-0.864 vs 0.806" },
               { mark: "yes", text: "Schemes held out of training (rotation, price fixing, complementary, cover bidding)", value: "AUC 0.92-0.96" },
               { mark: "yes", text: "Honest markets of unseen sizes and spreads: false alarms stay low", value: "at most 7.5%" },
@@ -347,8 +343,9 @@ export default function Demo() {
             foot: "tour markets are the best of 100 seeds for our detectors, not typical; simulation only",
           },
           [
-            { who: "Regulator", text: "On simulated markets our four detectors reach 0.848 to 0.864 against 0.806 for the best published method, with schemes held out of training and few false alarms on honest markets.", hold: 9000 },
-            { who: "Operator", text: "That is the Auction Desk: simulate, detect, attack and retrain. Everything you saw is interactive. Thank you.", hold: 3500 },
+            { who: "Regulator", text: "Across the tour: quiet on an honest market, an alarm by tender 10 on a cartel, and still an alarm when the cartel is careful.", hold: 7000 },
+            { who: "Regulator", text: "On simulated markets that adds up to 0.848 to 0.864 against 0.806 for the best published method, with schemes held out of training and few false alarms on honest markets.", hold: 9000 },
+            { who: "Operator", text: "That is the Auction Desk: simulate, detect, attack and retrain. Everything you saw is interactive. Thank you.", hold: 4000 },
           ],
           id,
         );
@@ -884,7 +881,7 @@ function Scene({ view, scoresRef, ready, onStart }: { view: View; scoresRef: Rea
                   {ready ? (view.stage === "ended" ? "Play again" : "Start demo") : "Connecting..."}
                 </button>
               )}
-              <p className="hint">One click, then hands free (about {new URLSearchParams(window.location.search).get("quick") === "1" ? 2 : 6} minutes). Space pauses, right arrow skips ahead, Esc stops, F is full screen.</p>
+              <p className="hint">One click, then hands free (about {new URLSearchParams(window.location.search).get("quick") === "1" ? "2 minutes 10 seconds" : "6 minutes"}). Space pauses, right arrow skips ahead, Esc stops, F is full screen.</p>
             </div>
           </div>
         )}
