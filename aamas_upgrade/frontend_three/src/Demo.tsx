@@ -885,7 +885,6 @@ function Scene({ view, scoresRef, ready, onStart }: { view: View; scoresRef: Rea
                   {ready ? (view.stage === "ended" ? "Play again" : "Start demo") : "Connecting..."}
                 </button>
               )}
-              <p className="hint">One click, then hands free (about {new URLSearchParams(window.location.search).get("quick") === "1" ? "2 minutes 10 seconds" : "6 minutes"}). Space pauses, right arrow skips ahead, Esc stops, F is full screen.</p>
             </div>
           </div>
         )}
