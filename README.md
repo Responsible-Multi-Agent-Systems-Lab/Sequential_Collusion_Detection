@@ -11,6 +11,9 @@ leave-one-scheme-out AUC of 0.848 to 0.864, against 0.806 for the best published
 their false alarms stay below 10 %, and on real Italian tenders their pair features improve on a literature-screen model by
 0.144 AUC. When a cartel learns to evade them, a regulator that retrains narrows the gap.
 
+> **To see the new frontend (the auction-hall demo), start the backend (see Quick start) and open
+> `http://localhost:8000/?demo=1`.** The address without `?demo=1` opens the older interactive desk.
+
 ## Contents
 
 1. [Quick start](#quick-start)
@@ -38,8 +41,8 @@ cd aamas_upgrade/frontend_three && npm install && npm run build && cd ../..
 python -m uvicorn aamas_upgrade.backend.app:app --port 8000      # or aamas_upgrade/start.ps1 on Windows
 ```
 
-Open `http://localhost:8000/` for the interactive desk, or `http://localhost:8000/?demo=1` for the hands-free demonstration
-(press **Start demo** once; it then plays by itself for about six minutes). The first request that needs the detectors fits
+**Open `http://localhost:8000/?demo=1`** for the new frontend, the hands-free auction-hall demonstration (press **Start demo** once;
+it then plays by itself for about six minutes). `http://localhost:8000/` without `?demo=1` opens the older interactive desk. The first request that needs the detectors fits
 them (about 15 seconds) and caches them in `demo/models/`.
 
 ```bash
