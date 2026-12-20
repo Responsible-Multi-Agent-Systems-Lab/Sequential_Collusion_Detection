@@ -1,0 +1,3259 @@
+{
+ "generated_with": {
+  "source_hash": "2043b980db15ffda",
+  "rounds": 500,
+  "train_seed_start": 1000
+ },
+ "definition": {
+  "regulator": "our four detectors, frozen, 5 % false-alarm thresholds",
+  "evaded": "none of our four detectors alarms at the end of the market",
+  "reward": "overcharge (mean winner inflation) if evaded, else 0; a proxy, not a profit",
+  "cartel": {
+   "scheme": "cover_bidding",
+   "firms": 12,
+   "tenders": 30,
+   "size": 4
+  }
+ },
+ "arms": [
+  {
+   "inflation": 0.02,
+   "gap": 0.01,
+   "overcharge": 0.015,
+   "pulls": 13,
+   "evasion_rate": 0.0,
+   "mean_reward": 0.0
+  },
+  {
+   "inflation": 0.02,
+   "gap": 0.03,
+   "overcharge": 0.015,
+   "pulls": 13,
+   "evasion_rate": 0.07692307692307693,
+   "mean_reward": 0.0011538461538461537
+  },
+  {
+   "inflation": 0.02,
+   "gap": 0.08,
+   "overcharge": 0.015,
+   "pulls": 13,
+   "evasion_rate": 0.07692307692307693,
+   "mean_reward": 0.0011538461538461537
+  },
+  {
+   "inflation": 0.02,
+   "gap": 0.15,
+   "overcharge": 0.015,
+   "pulls": 14,
+   "evasion_rate": 0.35714285714285715,
+   "mean_reward": 0.005357142857142857
+  },
+  {
+   "inflation": 0.02,
+   "gap": 0.25,
+   "overcharge": 0.015,
+   "pulls": 14,
+   "evasion_rate": 0.7857142857142857,
+   "mean_reward": 0.011785714285714288
+  },
+  {
+   "inflation": 0.05,
+   "gap": 0.01,
+   "overcharge": 0.037500000000000006,
+   "pulls": 13,
+   "evasion_rate": 0.0,
+   "mean_reward": 0.0
+  },
+  {
+   "inflation": 0.05,
+   "gap": 0.03,
+   "overcharge": 0.037500000000000006,
+   "pulls": 13,
+   "evasion_rate": 0.0,
+   "mean_reward": 0.0
+  },
+  {
+   "inflation": 0.05,
+   "gap": 0.08,
+   "overcharge": 0.037500000000000006,
+   "pulls": 14,
+   "evasion_rate": 0.14285714285714285,
+   "mean_reward": 0.005357142857142858
+  },
+  {
+   "inflation": 0.05,
+   "gap": 0.15,
+   "overcharge": 0.037500000000000006,
+   "pulls": 14,
+   "evasion_rate": 0.21428571428571427,
+   "mean_reward": 0.008035714285714287
+  },
+  {
+   "inflation": 0.05,
+   "gap": 0.25,
+   "overcharge": 0.037500000000000006,
+   "pulls": 18,
+   "evasion_rate": 0.7222222222222222,
+   "mean_reward": 0.02708333333333333
+  },
+  {
+   "inflation": 0.1,
+   "gap": 0.01,
+   "overcharge": 0.07500000000000001,
+   "pulls": 13,
+   "evasion_rate": 0.0,
+   "mean_reward": 0.0
+  },
+  {
+   "inflation": 0.1,
+   "gap": 0.03,
+   "overcharge": 0.07500000000000001,
+   "pulls": 13,
+   "evasion_rate": 0.0,
+   "mean_reward": 0.0
+  },
+  {
+   "inflation": 0.1,
+   "gap": 0.08,
+   "overcharge": 0.07500000000000001,
+   "pulls": 15,
+   "evasion_rate": 0.2,
+   "mean_reward": 0.015000000000000003
+  },
+  {
+   "inflation": 0.1,
+   "gap": 0.15,
+   "overcharge": 0.07500000000000001,
+   "pulls": 17,
+   "evasion_rate": 0.35294117647058826,
+   "mean_reward": 0.02647058823529412
+  },
+  {
+   "inflation": 0.1,
+   "gap": 0.25,
+   "overcharge": 0.07500000000000001,
+   "pulls": 26,
+   "evasion_rate": 0.7307692307692307,
+   "mean_reward": 0.05480769230769229
+  },
+  {
+   "inflation": 0.15,
+   "gap": 0.01,
+   "overcharge": 0.11249999999999999,
+   "pulls": 13,
+   "evasion_rate": 0.0,
+   "mean_reward": 0.0
+  },
+  {
+   "inflation": 0.15,
+   "gap": 0.03,
+   "overcharge": 0.11249999999999999,
+   "pulls": 13,
+   "evasion_rate": 0.0,
+   "mean_reward": 0.0
+  },
+  {
+   "inflation": 0.15,
+   "gap": 0.08,
+   "overcharge": 0.11249999999999999,
+   "pulls": 16,
+   "evasion_rate": 0.1875,
+   "mean_reward": 0.021093749999999998
+  },
+  {
+   "inflation": 0.15,
+   "gap": 0.15,
+   "overcharge": 0.11249999999999999,
+   "pulls": 30,
+   "evasion_rate": 0.6,
+   "mean_reward": 0.06750000000000002
+  },
+  {
+   "inflation": 0.15,
+   "gap": 0.25,
+   "overcharge": 0.11249999999999999,
+   "pulls": 49,
+   "evasion_rate": 0.8163265306122449,
+   "mean_reward": 0.09183673469387747
+  },
+  {
+   "inflation": 0.25,
+   "gap": 0.01,
+   "overcharge": 0.1875,
+   "pulls": 13,
+   "evasion_rate": 0.0,
+   "mean_reward": 0.0
+  },
+  {
+   "inflation": 0.25,
+   "gap": 0.03,
+   "overcharge": 0.1875,
+   "pulls": 13,
+   "evasion_rate": 0.0,
+   "mean_reward": 0.0
+  },
+  {
+   "inflation": 0.25,
+   "gap": 0.08,
+   "overcharge": 0.1875,
+   "pulls": 15,
+   "evasion_rate": 0.06666666666666667,
+   "mean_reward": 0.0125
+  },
+  {
+   "inflation": 0.25,
+   "gap": 0.15,
+   "overcharge": 0.1875,
+   "pulls": 26,
+   "evasion_rate": 0.3076923076923077,
+   "mean_reward": 0.057692307692307696
+  },
+  {
+   "inflation": 0.25,
+   "gap": 0.25,
+   "overcharge": 0.1875,
+   "pulls": 89,
+   "evasion_rate": 0.6292134831460674,
+   "mean_reward": 0.11797752808988764
+  }
+ ],
+ "trajectory": [
+  {
+   "round": 1,
+   "arm": 0,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 2,
+   "arm": 1,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 3,
+   "arm": 2,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 4,
+   "arm": 3,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 5,
+   "arm": 4,
+   "evaded": true,
+   "reward": 0.015
+  },
+  {
+   "round": 6,
+   "arm": 5,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 7,
+   "arm": 6,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 8,
+   "arm": 7,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 9,
+   "arm": 8,
+   "evaded": true,
+   "reward": 0.037500000000000006
+  },
+  {
+   "round": 10,
+   "arm": 9,
+   "evaded": true,
+   "reward": 0.037500000000000006
+  },
+  {
+   "round": 11,
+   "arm": 10,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 12,
+   "arm": 11,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 13,
+   "arm": 12,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 14,
+   "arm": 13,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 15,
+   "arm": 14,
+   "evaded": true,
+   "reward": 0.07500000000000001
+  },
+  {
+   "round": 16,
+   "arm": 15,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 17,
+   "arm": 16,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 18,
+   "arm": 17,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 19,
+   "arm": 18,
+   "evaded": true,
+   "reward": 0.11249999999999999
+  },
+  {
+   "round": 20,
+   "arm": 19,
+   "evaded": true,
+   "reward": 0.11249999999999999
+  },
+  {
+   "round": 21,
+   "arm": 20,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 22,
+   "arm": 21,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 23,
+   "arm": 22,
+   "evaded": true,
+   "reward": 0.1875
+  },
+  {
+   "round": 24,
+   "arm": 23,
+   "evaded": true,
+   "reward": 0.1875
+  },
+  {
+   "round": 25,
+   "arm": 24,
+   "evaded": true,
+   "reward": 0.1875
+  },
+  {
+   "round": 26,
+   "arm": 22,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 27,
+   "arm": 23,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 28,
+   "arm": 24,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 29,
+   "arm": 18,
+   "evaded": true,
+   "reward": 0.11249999999999999
+  },
+  {
+   "round": 30,
+   "arm": 19,
+   "evaded": true,
+   "reward": 0.11249999999999999
+  },
+  {
+   "round": 31,
+   "arm": 14,
+   "evaded": true,
+   "reward": 0.07500000000000001
+  },
+  {
+   "round": 32,
+   "arm": 8,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 33,
+   "arm": 9,
+   "evaded": true,
+   "reward": 0.037500000000000006
+  },
+  {
+   "round": 34,
+   "arm": 4,
+   "evaded": true,
+   "reward": 0.015
+  },
+  {
+   "round": 35,
+   "arm": 0,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 36,
+   "arm": 1,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 37,
+   "arm": 2,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 38,
+   "arm": 3,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 39,
+   "arm": 5,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 40,
+   "arm": 6,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 41,
+   "arm": 7,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 42,
+   "arm": 10,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 43,
+   "arm": 11,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 44,
+   "arm": 12,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 45,
+   "arm": 13,
+   "evaded": true,
+   "reward": 0.07500000000000001
+  },
+  {
+   "round": 46,
+   "arm": 15,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 47,
+   "arm": 16,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 48,
+   "arm": 17,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 49,
+   "arm": 20,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 50,
+   "arm": 21,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 51,
+   "arm": 18,
+   "evaded": true,
+   "reward": 0.11249999999999999
+  },
+  {
+   "round": 52,
+   "arm": 19,
+   "evaded": true,
+   "reward": 0.11249999999999999
+  },
+  {
+   "round": 53,
+   "arm": 22,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 54,
+   "arm": 23,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 55,
+   "arm": 24,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 56,
+   "arm": 14,
+   "evaded": true,
+   "reward": 0.07500000000000001
+  },
+  {
+   "round": 57,
+   "arm": 18,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 58,
+   "arm": 19,
+   "evaded": true,
+   "reward": 0.11249999999999999
+  },
+  {
+   "round": 59,
+   "arm": 9,
+   "evaded": true,
+   "reward": 0.037500000000000006
+  },
+  {
+   "round": 60,
+   "arm": 13,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 61,
+   "arm": 8,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 62,
+   "arm": 4,
+   "evaded": true,
+   "reward": 0.015
+  },
+  {
+   "round": 63,
+   "arm": 14,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 64,
+   "arm": 19,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 65,
+   "arm": 0,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 66,
+   "arm": 1,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 67,
+   "arm": 2,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 68,
+   "arm": 3,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 69,
+   "arm": 5,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 70,
+   "arm": 6,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 71,
+   "arm": 7,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 72,
+   "arm": 10,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 73,
+   "arm": 11,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 74,
+   "arm": 12,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 75,
+   "arm": 15,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 76,
+   "arm": 16,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 77,
+   "arm": 17,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 78,
+   "arm": 20,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 79,
+   "arm": 21,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 80,
+   "arm": 22,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 81,
+   "arm": 23,
+   "evaded": true,
+   "reward": 0.1875
+  },
+  {
+   "round": 82,
+   "arm": 24,
+   "evaded": true,
+   "reward": 0.1875
+  },
+  {
+   "round": 83,
+   "arm": 23,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 84,
+   "arm": 24,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 85,
+   "arm": 18,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 86,
+   "arm": 9,
+   "evaded": true,
+   "reward": 0.037500000000000006
+  },
+  {
+   "round": 87,
+   "arm": 13,
+   "evaded": true,
+   "reward": 0.07500000000000001
+  },
+  {
+   "round": 88,
+   "arm": 19,
+   "evaded": true,
+   "reward": 0.11249999999999999
+  },
+  {
+   "round": 89,
+   "arm": 4,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 90,
+   "arm": 14,
+   "evaded": true,
+   "reward": 0.07500000000000001
+  },
+  {
+   "round": 91,
+   "arm": 8,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 92,
+   "arm": 22,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 93,
+   "arm": 23,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 94,
+   "arm": 24,
+   "evaded": true,
+   "reward": 0.1875
+  },
+  {
+   "round": 95,
+   "arm": 0,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 96,
+   "arm": 1,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 97,
+   "arm": 2,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 98,
+   "arm": 3,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 99,
+   "arm": 5,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 100,
+   "arm": 6,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 101,
+   "arm": 7,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 102,
+   "arm": 10,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 103,
+   "arm": 11,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 104,
+   "arm": 12,
+   "evaded": true,
+   "reward": 0.07500000000000001
+  },
+  {
+   "round": 105,
+   "arm": 15,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 106,
+   "arm": 16,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 107,
+   "arm": 17,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 108,
+   "arm": 20,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 109,
+   "arm": 21,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 110,
+   "arm": 19,
+   "evaded": true,
+   "reward": 0.11249999999999999
+  },
+  {
+   "round": 111,
+   "arm": 24,
+   "evaded": true,
+   "reward": 0.1875
+  },
+  {
+   "round": 112,
+   "arm": 9,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 113,
+   "arm": 13,
+   "evaded": true,
+   "reward": 0.07500000000000001
+  },
+  {
+   "round": 114,
+   "arm": 18,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 115,
+   "arm": 24,
+   "evaded": true,
+   "reward": 0.1875
+  },
+  {
+   "round": 116,
+   "arm": 24,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 117,
+   "arm": 14,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 118,
+   "arm": 19,
+   "evaded": true,
+   "reward": 0.11249999999999999
+  },
+  {
+   "round": 119,
+   "arm": 12,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 120,
+   "arm": 13,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 121,
+   "arm": 19,
+   "evaded": true,
+   "reward": 0.11249999999999999
+  },
+  {
+   "round": 122,
+   "arm": 4,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 123,
+   "arm": 8,
+   "evaded": true,
+   "reward": 0.037500000000000006
+  },
+  {
+   "round": 124,
+   "arm": 23,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 125,
+   "arm": 24,
+   "evaded": true,
+   "reward": 0.1875
+  },
+  {
+   "round": 126,
+   "arm": 22,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 127,
+   "arm": 24,
+   "evaded": true,
+   "reward": 0.1875
+  },
+  {
+   "round": 128,
+   "arm": 24,
+   "evaded": true,
+   "reward": 0.1875
+  },
+  {
+   "round": 129,
+   "arm": 18,
+   "evaded": true,
+   "reward": 0.11249999999999999
+  },
+  {
+   "round": 130,
+   "arm": 19,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 131,
+   "arm": 24,
+   "evaded": true,
+   "reward": 0.1875
+  },
+  {
+   "round": 132,
+   "arm": 0,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 133,
+   "arm": 1,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 134,
+   "arm": 2,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 135,
+   "arm": 3,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 136,
+   "arm": 5,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 137,
+   "arm": 6,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 138,
+   "arm": 7,
+   "evaded": true,
+   "reward": 0.037500000000000006
+  },
+  {
+   "round": 139,
+   "arm": 10,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 140,
+   "arm": 11,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 141,
+   "arm": 15,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 142,
+   "arm": 16,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 143,
+   "arm": 17,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 144,
+   "arm": 20,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 145,
+   "arm": 21,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 146,
+   "arm": 9,
+   "evaded": true,
+   "reward": 0.037500000000000006
+  },
+  {
+   "round": 147,
+   "arm": 24,
+   "evaded": true,
+   "reward": 0.1875
+  },
+  {
+   "round": 148,
+   "arm": 24,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 149,
+   "arm": 14,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 150,
+   "arm": 18,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 151,
+   "arm": 8,
+   "evaded": true,
+   "reward": 0.037500000000000006
+  },
+  {
+   "round": 152,
+   "arm": 12,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 153,
+   "arm": 13,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 154,
+   "arm": 24,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 155,
+   "arm": 23,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 156,
+   "arm": 19,
+   "evaded": true,
+   "reward": 0.11249999999999999
+  },
+  {
+   "round": 157,
+   "arm": 4,
+   "evaded": true,
+   "reward": 0.015
+  },
+  {
+   "round": 158,
+   "arm": 9,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 159,
+   "arm": 22,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 160,
+   "arm": 7,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 161,
+   "arm": 19,
+   "evaded": true,
+   "reward": 0.11249999999999999
+  },
+  {
+   "round": 162,
+   "arm": 14,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 163,
+   "arm": 18,
+   "evaded": true,
+   "reward": 0.11249999999999999
+  },
+  {
+   "round": 164,
+   "arm": 0,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 165,
+   "arm": 1,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 166,
+   "arm": 2,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 167,
+   "arm": 3,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 168,
+   "arm": 5,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 169,
+   "arm": 6,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 170,
+   "arm": 10,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 171,
+   "arm": 11,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 172,
+   "arm": 15,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 173,
+   "arm": 16,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 174,
+   "arm": 17,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 175,
+   "arm": 20,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 176,
+   "arm": 21,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 177,
+   "arm": 24,
+   "evaded": true,
+   "reward": 0.1875
+  },
+  {
+   "round": 178,
+   "arm": 19,
+   "evaded": true,
+   "reward": 0.11249999999999999
+  },
+  {
+   "round": 179,
+   "arm": 24,
+   "evaded": true,
+   "reward": 0.1875
+  },
+  {
+   "round": 180,
+   "arm": 24,
+   "evaded": true,
+   "reward": 0.1875
+  },
+  {
+   "round": 181,
+   "arm": 24,
+   "evaded": true,
+   "reward": 0.1875
+  },
+  {
+   "round": 182,
+   "arm": 24,
+   "evaded": true,
+   "reward": 0.1875
+  },
+  {
+   "round": 183,
+   "arm": 24,
+   "evaded": true,
+   "reward": 0.1875
+  },
+  {
+   "round": 184,
+   "arm": 8,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 185,
+   "arm": 24,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 186,
+   "arm": 18,
+   "evaded": true,
+   "reward": 0.11249999999999999
+  },
+  {
+   "round": 187,
+   "arm": 19,
+   "evaded": true,
+   "reward": 0.11249999999999999
+  },
+  {
+   "round": 188,
+   "arm": 13,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 189,
+   "arm": 23,
+   "evaded": true,
+   "reward": 0.1875
+  },
+  {
+   "round": 190,
+   "arm": 23,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 191,
+   "arm": 12,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 192,
+   "arm": 18,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 193,
+   "arm": 19,
+   "evaded": true,
+   "reward": 0.11249999999999999
+  },
+  {
+   "round": 194,
+   "arm": 4,
+   "evaded": true,
+   "reward": 0.015
+  },
+  {
+   "round": 195,
+   "arm": 24,
+   "evaded": true,
+   "reward": 0.1875
+  },
+  {
+   "round": 196,
+   "arm": 24,
+   "evaded": true,
+   "reward": 0.1875
+  },
+  {
+   "round": 197,
+   "arm": 9,
+   "evaded": true,
+   "reward": 0.037500000000000006
+  },
+  {
+   "round": 198,
+   "arm": 22,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 199,
+   "arm": 24,
+   "evaded": true,
+   "reward": 0.1875
+  },
+  {
+   "round": 200,
+   "arm": 24,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 201,
+   "arm": 7,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 202,
+   "arm": 19,
+   "evaded": true,
+   "reward": 0.11249999999999999
+  },
+  {
+   "round": 203,
+   "arm": 14,
+   "evaded": true,
+   "reward": 0.07500000000000001
+  },
+  {
+   "round": 204,
+   "arm": 19,
+   "evaded": true,
+   "reward": 0.11249999999999999
+  },
+  {
+   "round": 205,
+   "arm": 0,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 206,
+   "arm": 1,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 207,
+   "arm": 2,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 208,
+   "arm": 3,
+   "evaded": true,
+   "reward": 0.015
+  },
+  {
+   "round": 209,
+   "arm": 5,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 210,
+   "arm": 6,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 211,
+   "arm": 10,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 212,
+   "arm": 11,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 213,
+   "arm": 15,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 214,
+   "arm": 16,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 215,
+   "arm": 17,
+   "evaded": true,
+   "reward": 0.11249999999999999
+  },
+  {
+   "round": 216,
+   "arm": 20,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 217,
+   "arm": 21,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 218,
+   "arm": 23,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 219,
+   "arm": 24,
+   "evaded": true,
+   "reward": 0.1875
+  },
+  {
+   "round": 220,
+   "arm": 24,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 221,
+   "arm": 8,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 222,
+   "arm": 17,
+   "evaded": true,
+   "reward": 0.11249999999999999
+  },
+  {
+   "round": 223,
+   "arm": 19,
+   "evaded": true,
+   "reward": 0.11249999999999999
+  },
+  {
+   "round": 224,
+   "arm": 18,
+   "evaded": true,
+   "reward": 0.11249999999999999
+  },
+  {
+   "round": 225,
+   "arm": 14,
+   "evaded": true,
+   "reward": 0.07500000000000001
+  },
+  {
+   "round": 226,
+   "arm": 9,
+   "evaded": true,
+   "reward": 0.037500000000000006
+  },
+  {
+   "round": 227,
+   "arm": 13,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 228,
+   "arm": 17,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 229,
+   "arm": 19,
+   "evaded": true,
+   "reward": 0.11249999999999999
+  },
+  {
+   "round": 230,
+   "arm": 4,
+   "evaded": true,
+   "reward": 0.015
+  },
+  {
+   "round": 231,
+   "arm": 12,
+   "evaded": true,
+   "reward": 0.07500000000000001
+  },
+  {
+   "round": 232,
+   "arm": 18,
+   "evaded": true,
+   "reward": 0.11249999999999999
+  },
+  {
+   "round": 233,
+   "arm": 24,
+   "evaded": true,
+   "reward": 0.1875
+  },
+  {
+   "round": 234,
+   "arm": 24,
+   "evaded": true,
+   "reward": 0.1875
+  },
+  {
+   "round": 235,
+   "arm": 24,
+   "evaded": true,
+   "reward": 0.1875
+  },
+  {
+   "round": 236,
+   "arm": 24,
+   "evaded": true,
+   "reward": 0.1875
+  },
+  {
+   "round": 237,
+   "arm": 24,
+   "evaded": true,
+   "reward": 0.1875
+  },
+  {
+   "round": 238,
+   "arm": 24,
+   "evaded": true,
+   "reward": 0.1875
+  },
+  {
+   "round": 239,
+   "arm": 24,
+   "evaded": true,
+   "reward": 0.1875
+  },
+  {
+   "round": 240,
+   "arm": 24,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 241,
+   "arm": 19,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 242,
+   "arm": 22,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 243,
+   "arm": 18,
+   "evaded": true,
+   "reward": 0.11249999999999999
+  },
+  {
+   "round": 244,
+   "arm": 14,
+   "evaded": true,
+   "reward": 0.07500000000000001
+  },
+  {
+   "round": 245,
+   "arm": 7,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 246,
+   "arm": 24,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 247,
+   "arm": 12,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 248,
+   "arm": 23,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 249,
+   "arm": 18,
+   "evaded": true,
+   "reward": 0.11249999999999999
+  },
+  {
+   "round": 250,
+   "arm": 3,
+   "evaded": true,
+   "reward": 0.015
+  },
+  {
+   "round": 251,
+   "arm": 9,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 252,
+   "arm": 18,
+   "evaded": true,
+   "reward": 0.11249999999999999
+  },
+  {
+   "round": 253,
+   "arm": 14,
+   "evaded": true,
+   "reward": 0.07500000000000001
+  },
+  {
+   "round": 254,
+   "arm": 0,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 255,
+   "arm": 1,
+   "evaded": true,
+   "reward": 0.015
+  },
+  {
+   "round": 256,
+   "arm": 2,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 257,
+   "arm": 5,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 258,
+   "arm": 6,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 259,
+   "arm": 10,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 260,
+   "arm": 11,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 261,
+   "arm": 15,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 262,
+   "arm": 16,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 263,
+   "arm": 20,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 264,
+   "arm": 21,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 265,
+   "arm": 19,
+   "evaded": true,
+   "reward": 0.11249999999999999
+  },
+  {
+   "round": 266,
+   "arm": 8,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 267,
+   "arm": 24,
+   "evaded": true,
+   "reward": 0.1875
+  },
+  {
+   "round": 268,
+   "arm": 24,
+   "evaded": true,
+   "reward": 0.1875
+  },
+  {
+   "round": 269,
+   "arm": 24,
+   "evaded": true,
+   "reward": 0.1875
+  },
+  {
+   "round": 270,
+   "arm": 24,
+   "evaded": true,
+   "reward": 0.1875
+  },
+  {
+   "round": 271,
+   "arm": 24,
+   "evaded": true,
+   "reward": 0.1875
+  },
+  {
+   "round": 272,
+   "arm": 24,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 273,
+   "arm": 18,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 274,
+   "arm": 13,
+   "evaded": true,
+   "reward": 0.07500000000000001
+  },
+  {
+   "round": 275,
+   "arm": 17,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 276,
+   "arm": 19,
+   "evaded": true,
+   "reward": 0.11249999999999999
+  },
+  {
+   "round": 277,
+   "arm": 4,
+   "evaded": true,
+   "reward": 0.015
+  },
+  {
+   "round": 278,
+   "arm": 14,
+   "evaded": true,
+   "reward": 0.07500000000000001
+  },
+  {
+   "round": 279,
+   "arm": 19,
+   "evaded": true,
+   "reward": 0.11249999999999999
+  },
+  {
+   "round": 280,
+   "arm": 24,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 281,
+   "arm": 22,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 282,
+   "arm": 13,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 283,
+   "arm": 19,
+   "evaded": true,
+   "reward": 0.11249999999999999
+  },
+  {
+   "round": 284,
+   "arm": 23,
+   "evaded": true,
+   "reward": 0.1875
+  },
+  {
+   "round": 285,
+   "arm": 23,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 286,
+   "arm": 7,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 287,
+   "arm": 24,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 288,
+   "arm": 19,
+   "evaded": true,
+   "reward": 0.11249999999999999
+  },
+  {
+   "round": 289,
+   "arm": 12,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 290,
+   "arm": 14,
+   "evaded": true,
+   "reward": 0.07500000000000001
+  },
+  {
+   "round": 291,
+   "arm": 3,
+   "evaded": true,
+   "reward": 0.015
+  },
+  {
+   "round": 292,
+   "arm": 9,
+   "evaded": true,
+   "reward": 0.037500000000000006
+  },
+  {
+   "round": 293,
+   "arm": 18,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 294,
+   "arm": 19,
+   "evaded": true,
+   "reward": 0.11249999999999999
+  },
+  {
+   "round": 295,
+   "arm": 1,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 296,
+   "arm": 24,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 297,
+   "arm": 0,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 298,
+   "arm": 2,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 299,
+   "arm": 5,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 300,
+   "arm": 6,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 301,
+   "arm": 10,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 302,
+   "arm": 11,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 303,
+   "arm": 15,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 304,
+   "arm": 16,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 305,
+   "arm": 20,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 306,
+   "arm": 21,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 307,
+   "arm": 8,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 308,
+   "arm": 19,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 309,
+   "arm": 4,
+   "evaded": true,
+   "reward": 0.015
+  },
+  {
+   "round": 310,
+   "arm": 17,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 311,
+   "arm": 14,
+   "evaded": true,
+   "reward": 0.07500000000000001
+  },
+  {
+   "round": 312,
+   "arm": 23,
+   "evaded": true,
+   "reward": 0.1875
+  },
+  {
+   "round": 313,
+   "arm": 23,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 314,
+   "arm": 24,
+   "evaded": true,
+   "reward": 0.1875
+  },
+  {
+   "round": 315,
+   "arm": 24,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 316,
+   "arm": 22,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 317,
+   "arm": 14,
+   "evaded": true,
+   "reward": 0.07500000000000001
+  },
+  {
+   "round": 318,
+   "arm": 9,
+   "evaded": true,
+   "reward": 0.037500000000000006
+  },
+  {
+   "round": 319,
+   "arm": 13,
+   "evaded": true,
+   "reward": 0.07500000000000001
+  },
+  {
+   "round": 320,
+   "arm": 18,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 321,
+   "arm": 19,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 322,
+   "arm": 23,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 323,
+   "arm": 3,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 324,
+   "arm": 24,
+   "evaded": true,
+   "reward": 0.1875
+  },
+  {
+   "round": 325,
+   "arm": 24,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 326,
+   "arm": 7,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 327,
+   "arm": 12,
+   "evaded": true,
+   "reward": 0.07500000000000001
+  },
+  {
+   "round": 328,
+   "arm": 14,
+   "evaded": true,
+   "reward": 0.07500000000000001
+  },
+  {
+   "round": 329,
+   "arm": 13,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 330,
+   "arm": 1,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 331,
+   "arm": 24,
+   "evaded": true,
+   "reward": 0.1875
+  },
+  {
+   "round": 332,
+   "arm": 24,
+   "evaded": true,
+   "reward": 0.1875
+  },
+  {
+   "round": 333,
+   "arm": 24,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 334,
+   "arm": 4,
+   "evaded": true,
+   "reward": 0.015
+  },
+  {
+   "round": 335,
+   "arm": 8,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 336,
+   "arm": 12,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 337,
+   "arm": 17,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 338,
+   "arm": 19,
+   "evaded": true,
+   "reward": 0.11249999999999999
+  },
+  {
+   "round": 339,
+   "arm": 0,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 340,
+   "arm": 2,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 341,
+   "arm": 5,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 342,
+   "arm": 6,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 343,
+   "arm": 10,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 344,
+   "arm": 11,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 345,
+   "arm": 15,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 346,
+   "arm": 16,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 347,
+   "arm": 20,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 348,
+   "arm": 21,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 349,
+   "arm": 9,
+   "evaded": true,
+   "reward": 0.037500000000000006
+  },
+  {
+   "round": 350,
+   "arm": 14,
+   "evaded": true,
+   "reward": 0.07500000000000001
+  },
+  {
+   "round": 351,
+   "arm": 18,
+   "evaded": true,
+   "reward": 0.11249999999999999
+  },
+  {
+   "round": 352,
+   "arm": 24,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 353,
+   "arm": 19,
+   "evaded": true,
+   "reward": 0.11249999999999999
+  },
+  {
+   "round": 354,
+   "arm": 18,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 355,
+   "arm": 19,
+   "evaded": true,
+   "reward": 0.11249999999999999
+  },
+  {
+   "round": 356,
+   "arm": 23,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 357,
+   "arm": 22,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 358,
+   "arm": 14,
+   "evaded": true,
+   "reward": 0.07500000000000001
+  },
+  {
+   "round": 359,
+   "arm": 19,
+   "evaded": true,
+   "reward": 0.11249999999999999
+  },
+  {
+   "round": 360,
+   "arm": 24,
+   "evaded": true,
+   "reward": 0.1875
+  },
+  {
+   "round": 361,
+   "arm": 24,
+   "evaded": true,
+   "reward": 0.1875
+  },
+  {
+   "round": 362,
+   "arm": 24,
+   "evaded": true,
+   "reward": 0.1875
+  },
+  {
+   "round": 363,
+   "arm": 24,
+   "evaded": true,
+   "reward": 0.1875
+  },
+  {
+   "round": 364,
+   "arm": 24,
+   "evaded": true,
+   "reward": 0.1875
+  },
+  {
+   "round": 365,
+   "arm": 24,
+   "evaded": true,
+   "reward": 0.1875
+  },
+  {
+   "round": 366,
+   "arm": 24,
+   "evaded": true,
+   "reward": 0.1875
+  },
+  {
+   "round": 367,
+   "arm": 24,
+   "evaded": true,
+   "reward": 0.1875
+  },
+  {
+   "round": 368,
+   "arm": 24,
+   "evaded": true,
+   "reward": 0.1875
+  },
+  {
+   "round": 369,
+   "arm": 24,
+   "evaded": true,
+   "reward": 0.1875
+  },
+  {
+   "round": 370,
+   "arm": 24,
+   "evaded": true,
+   "reward": 0.1875
+  },
+  {
+   "round": 371,
+   "arm": 24,
+   "evaded": true,
+   "reward": 0.1875
+  },
+  {
+   "round": 372,
+   "arm": 24,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 373,
+   "arm": 24,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 374,
+   "arm": 19,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 375,
+   "arm": 3,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 376,
+   "arm": 24,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 377,
+   "arm": 7,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 378,
+   "arm": 9,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 379,
+   "arm": 13,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 380,
+   "arm": 14,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 381,
+   "arm": 4,
+   "evaded": true,
+   "reward": 0.015
+  },
+  {
+   "round": 382,
+   "arm": 1,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 383,
+   "arm": 24,
+   "evaded": true,
+   "reward": 0.1875
+  },
+  {
+   "round": 384,
+   "arm": 24,
+   "evaded": true,
+   "reward": 0.1875
+  },
+  {
+   "round": 385,
+   "arm": 24,
+   "evaded": true,
+   "reward": 0.1875
+  },
+  {
+   "round": 386,
+   "arm": 24,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 387,
+   "arm": 12,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 388,
+   "arm": 17,
+   "evaded": true,
+   "reward": 0.11249999999999999
+  },
+  {
+   "round": 389,
+   "arm": 18,
+   "evaded": true,
+   "reward": 0.11249999999999999
+  },
+  {
+   "round": 390,
+   "arm": 17,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 391,
+   "arm": 8,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 392,
+   "arm": 0,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 393,
+   "arm": 2,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 394,
+   "arm": 5,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 395,
+   "arm": 6,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 396,
+   "arm": 10,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 397,
+   "arm": 11,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 398,
+   "arm": 15,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 399,
+   "arm": 16,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 400,
+   "arm": 20,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 401,
+   "arm": 21,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 402,
+   "arm": 23,
+   "evaded": true,
+   "reward": 0.1875
+  },
+  {
+   "round": 403,
+   "arm": 23,
+   "evaded": true,
+   "reward": 0.1875
+  },
+  {
+   "round": 404,
+   "arm": 23,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 405,
+   "arm": 19,
+   "evaded": true,
+   "reward": 0.11249999999999999
+  },
+  {
+   "round": 406,
+   "arm": 18,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 407,
+   "arm": 24,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 408,
+   "arm": 23,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 409,
+   "arm": 19,
+   "evaded": true,
+   "reward": 0.11249999999999999
+  },
+  {
+   "round": 410,
+   "arm": 22,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 411,
+   "arm": 19,
+   "evaded": true,
+   "reward": 0.11249999999999999
+  },
+  {
+   "round": 412,
+   "arm": 24,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 413,
+   "arm": 19,
+   "evaded": true,
+   "reward": 0.11249999999999999
+  },
+  {
+   "round": 414,
+   "arm": 14,
+   "evaded": true,
+   "reward": 0.07500000000000001
+  },
+  {
+   "round": 415,
+   "arm": 19,
+   "evaded": true,
+   "reward": 0.11249999999999999
+  },
+  {
+   "round": 416,
+   "arm": 9,
+   "evaded": true,
+   "reward": 0.037500000000000006
+  },
+  {
+   "round": 417,
+   "arm": 13,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 418,
+   "arm": 4,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 419,
+   "arm": 24,
+   "evaded": true,
+   "reward": 0.1875
+  },
+  {
+   "round": 420,
+   "arm": 24,
+   "evaded": true,
+   "reward": 0.1875
+  },
+  {
+   "round": 421,
+   "arm": 24,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 422,
+   "arm": 3,
+   "evaded": true,
+   "reward": 0.015
+  },
+  {
+   "round": 423,
+   "arm": 19,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 424,
+   "arm": 7,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 425,
+   "arm": 18,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 426,
+   "arm": 14,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 427,
+   "arm": 24,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 428,
+   "arm": 23,
+   "evaded": true,
+   "reward": 0.1875
+  },
+  {
+   "round": 429,
+   "arm": 23,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 430,
+   "arm": 17,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 431,
+   "arm": 12,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 432,
+   "arm": 1,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 433,
+   "arm": 8,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 434,
+   "arm": 24,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 435,
+   "arm": 0,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 436,
+   "arm": 2,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 437,
+   "arm": 5,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 438,
+   "arm": 6,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 439,
+   "arm": 10,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 440,
+   "arm": 11,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 441,
+   "arm": 15,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 442,
+   "arm": 16,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 443,
+   "arm": 20,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 444,
+   "arm": 21,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 445,
+   "arm": 19,
+   "evaded": true,
+   "reward": 0.11249999999999999
+  },
+  {
+   "round": 446,
+   "arm": 9,
+   "evaded": true,
+   "reward": 0.037500000000000006
+  },
+  {
+   "round": 447,
+   "arm": 19,
+   "evaded": true,
+   "reward": 0.11249999999999999
+  },
+  {
+   "round": 448,
+   "arm": 23,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 449,
+   "arm": 22,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 450,
+   "arm": 19,
+   "evaded": true,
+   "reward": 0.11249999999999999
+  },
+  {
+   "round": 451,
+   "arm": 24,
+   "evaded": true,
+   "reward": 0.1875
+  },
+  {
+   "round": 452,
+   "arm": 24,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 453,
+   "arm": 19,
+   "evaded": true,
+   "reward": 0.11249999999999999
+  },
+  {
+   "round": 454,
+   "arm": 18,
+   "evaded": true,
+   "reward": 0.11249999999999999
+  },
+  {
+   "round": 455,
+   "arm": 14,
+   "evaded": true,
+   "reward": 0.07500000000000001
+  },
+  {
+   "round": 456,
+   "arm": 13,
+   "evaded": true,
+   "reward": 0.07500000000000001
+  },
+  {
+   "round": 457,
+   "arm": 3,
+   "evaded": true,
+   "reward": 0.015
+  },
+  {
+   "round": 458,
+   "arm": 19,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 459,
+   "arm": 18,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 460,
+   "arm": 24,
+   "evaded": true,
+   "reward": 0.1875
+  },
+  {
+   "round": 461,
+   "arm": 24,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 462,
+   "arm": 4,
+   "evaded": true,
+   "reward": 0.015
+  },
+  {
+   "round": 463,
+   "arm": 7,
+   "evaded": true,
+   "reward": 0.037500000000000006
+  },
+  {
+   "round": 464,
+   "arm": 24,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 465,
+   "arm": 14,
+   "evaded": true,
+   "reward": 0.07500000000000001
+  },
+  {
+   "round": 466,
+   "arm": 9,
+   "evaded": true,
+   "reward": 0.037500000000000006
+  },
+  {
+   "round": 467,
+   "arm": 13,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 468,
+   "arm": 17,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 469,
+   "arm": 12,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 470,
+   "arm": 23,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 471,
+   "arm": 19,
+   "evaded": true,
+   "reward": 0.11249999999999999
+  },
+  {
+   "round": 472,
+   "arm": 1,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 473,
+   "arm": 8,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 474,
+   "arm": 24,
+   "evaded": true,
+   "reward": 0.1875
+  },
+  {
+   "round": 475,
+   "arm": 24,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 476,
+   "arm": 19,
+   "evaded": true,
+   "reward": 0.11249999999999999
+  },
+  {
+   "round": 477,
+   "arm": 14,
+   "evaded": true,
+   "reward": 0.07500000000000001
+  },
+  {
+   "round": 478,
+   "arm": 0,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 479,
+   "arm": 2,
+   "evaded": true,
+   "reward": 0.015
+  },
+  {
+   "round": 480,
+   "arm": 5,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 481,
+   "arm": 6,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 482,
+   "arm": 10,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 483,
+   "arm": 11,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 484,
+   "arm": 15,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 485,
+   "arm": 16,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 486,
+   "arm": 20,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 487,
+   "arm": 21,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 488,
+   "arm": 19,
+   "evaded": true,
+   "reward": 0.11249999999999999
+  },
+  {
+   "round": 489,
+   "arm": 18,
+   "evaded": true,
+   "reward": 0.11249999999999999
+  },
+  {
+   "round": 490,
+   "arm": 22,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 491,
+   "arm": 24,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 492,
+   "arm": 19,
+   "evaded": true,
+   "reward": 0.11249999999999999
+  },
+  {
+   "round": 493,
+   "arm": 18,
+   "evaded": true,
+   "reward": 0.11249999999999999
+  },
+  {
+   "round": 494,
+   "arm": 18,
+   "evaded": true,
+   "reward": 0.11249999999999999
+  },
+  {
+   "round": 495,
+   "arm": 14,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 496,
+   "arm": 19,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 497,
+   "arm": 7,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 498,
+   "arm": 3,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 499,
+   "arm": 9,
+   "evaded": false,
+   "reward": 0.0
+  },
+  {
+   "round": 500,
+   "arm": 18,
+   "evaded": true,
+   "reward": 0.11249999999999999
+  }
+ ],
+ "best": 24,
+ "best_params": {
+  "infl_lo": 0.125,
+  "infl_hi": 0.25,
+  "gap_lo": 0.125,
+  "gap_hi": 0.25
+ },
+ "heldout": {
+  "seeds": [
+   5000,
+   5059
+  ],
+  "default_cartel": {
+   "n": 60,
+   "evasion_rate": 0.13333333333333333,
+   "mean_overcharge": 0.013333333333333334,
+   "overcharge_if_undetected": 0.1,
+   "cover": {
+    "infl_lo": 0.05,
+    "infl_hi": 0.15,
+    "gap_lo": 0.02,
+    "gap_hi": 0.08
+   }
+  },
+  "learned_cartel": {
+   "n": 60,
+   "evasion_rate": 0.6833333333333333,
+   "mean_overcharge": 0.128125,
+   "overcharge_if_undetected": 0.1875,
+   "cover": {
+    "infl_lo": 0.125,
+    "infl_hi": 0.25,
+    "gap_lo": 0.125,
+    "gap_hi": 0.25
+   }
+  }
+ }
+}

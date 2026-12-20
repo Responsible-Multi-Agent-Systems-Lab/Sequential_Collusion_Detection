@@ -1,0 +1,238 @@
+{
+ "generated_with": {
+  "source_hash": "2043b980db15ffda",
+  "best_of_seeds": 100
+ },
+ "stories": [
+  {
+   "id": "honest",
+   "title": "An honest market",
+   "caption": "No cartel here. Twelve firms bid against the estimate and none of our four detectors raises an alarm at the end. Best of 100 seeds for our detectors, not typical.",
+   "params": {
+    "mechanism": "honest",
+    "seed": 84,
+    "n_firms": 12,
+    "n_tenders": 30
+   },
+   "recorded": {
+    "outcome": "quiet",
+    "alarmed_ours": [],
+    "first_alarm_tender": {
+     "full_signal_boosting": null,
+     "single_null_boosting": null,
+     "logistic_dependence": null,
+     "bandit_selected_boosting": null
+    },
+    "final": {
+     "full_signal_boosting": {
+      "score": 0.0368,
+      "alarm": false
+     },
+     "single_null_boosting": {
+      "score": 0.048,
+      "alarm": false
+     },
+     "logistic_dependence": {
+      "score": 0.0618,
+      "alarm": false
+     },
+     "bandit_selected_boosting": {
+      "score": 0.0454,
+      "alarm": false
+     }
+    }
+   }
+  },
+  {
+   "id": "caught",
+   "title": "A cartel that gets caught",
+   "caption": "Five firms agree on a designated winner and the rest bid just above it. Our four detectors all raise an alarm by the end, all at tender 10. Best of 100 seeds for our detectors, not typical.",
+   "params": {
+    "mechanism": "cover_bidding",
+    "seed": 91,
+    "n_firms": 12,
+    "n_tenders": 30,
+    "cartel_size": 5
+   },
+   "recorded": {
+    "outcome": "caught",
+    "alarmed_ours": [
+     "full_signal_boosting",
+     "single_null_boosting",
+     "logistic_dependence",
+     "bandit_selected_boosting"
+    ],
+    "first_alarm_tender": {
+     "full_signal_boosting": 10,
+     "single_null_boosting": 10,
+     "logistic_dependence": 10,
+     "bandit_selected_boosting": 10
+    },
+    "final": {
+     "full_signal_boosting": {
+      "score": 0.9971,
+      "alarm": true
+     },
+     "single_null_boosting": {
+      "score": 0.9964,
+      "alarm": true
+     },
+     "logistic_dependence": {
+      "score": 0.9571,
+      "alarm": true
+     },
+     "bandit_selected_boosting": {
+      "score": 0.9985,
+      "alarm": true
+     }
+    }
+   }
+  },
+  {
+   "id": "evades",
+   "title": "The same scheme, done carefully",
+   "caption": "A smaller cartel with tiny inflation and tiny cover gaps. Our four detectors all raise an alarm by the end, though this scheme can slip past (seed 149 did). Best of 100 seeds for our detectors, not typical.",
+   "params": {
+    "mechanism": "cover_bidding",
+    "seed": 51,
+    "n_firms": 12,
+    "n_tenders": 30,
+    "cartel_size": 3,
+    "cover": {
+     "infl_lo": 0.0,
+     "infl_hi": 0.02,
+     "gap_lo": 0.0,
+     "gap_hi": 0.02
+    }
+   },
+   "recorded": {
+    "outcome": "caught",
+    "alarmed_ours": [
+     "full_signal_boosting",
+     "single_null_boosting",
+     "logistic_dependence",
+     "bandit_selected_boosting"
+    ],
+    "first_alarm_tender": {
+     "full_signal_boosting": 10,
+     "single_null_boosting": 10,
+     "logistic_dependence": 10,
+     "bandit_selected_boosting": 10
+    },
+    "final": {
+     "full_signal_boosting": {
+      "score": 0.9975,
+      "alarm": true
+     },
+     "single_null_boosting": {
+      "score": 0.994,
+      "alarm": true
+     },
+     "logistic_dependence": {
+      "score": 0.9929,
+      "alarm": true
+     },
+     "bandit_selected_boosting": {
+      "score": 0.998,
+      "alarm": true
+     }
+    }
+   }
+  },
+  {
+   "id": "uniform",
+   "title": "Everyone adds the same markup",
+   "caption": "Every firm raises its price by the same share. Our four detectors all raise an alarm at the end here, but without cost data a common markup is indistinguishable from higher costs: an identification limit, not a result. Best of 100 seeds for our detectors, not typical.",
+   "params": {
+    "mechanism": "uniform_markup",
+    "seed": 11,
+    "n_firms": 12,
+    "n_tenders": 30
+   },
+   "recorded": {
+    "outcome": "caught",
+    "alarmed_ours": [
+     "full_signal_boosting",
+     "single_null_boosting",
+     "logistic_dependence",
+     "bandit_selected_boosting"
+    ],
+    "first_alarm_tender": {
+     "full_signal_boosting": 10,
+     "single_null_boosting": 10,
+     "logistic_dependence": 10,
+     "bandit_selected_boosting": 10
+    },
+    "final": {
+     "full_signal_boosting": {
+      "score": 0.9885,
+      "alarm": true
+     },
+     "single_null_boosting": {
+      "score": 0.9527,
+      "alarm": true
+     },
+     "logistic_dependence": {
+      "score": 0.8853,
+      "alarm": true
+     },
+     "bandit_selected_boosting": {
+      "score": 0.9878,
+      "alarm": true
+     }
+    }
+   }
+  },
+  {
+   "id": "learned",
+   "title": "The cartel that learned",
+   "caption": "A cartel that learned over 500 practice markets evaded all four detectors in 68 % of 60 fresh markets, against 13 % for the default cartel. This market is not one of them: our four detectors all raise an alarm by the end. Best of 100 seeds for our detectors, not typical.",
+   "params": {
+    "mechanism": "cover_bidding",
+    "seed": 10,
+    "n_firms": 12,
+    "n_tenders": 30,
+    "cartel_size": 4,
+    "cover": {
+     "infl_lo": 0.125,
+     "infl_hi": 0.25,
+     "gap_lo": 0.125,
+     "gap_hi": 0.25
+    }
+   },
+   "recorded": {
+    "outcome": "caught",
+    "alarmed_ours": [
+     "full_signal_boosting",
+     "single_null_boosting",
+     "logistic_dependence",
+     "bandit_selected_boosting"
+    ],
+    "first_alarm_tender": {
+     "full_signal_boosting": 10,
+     "single_null_boosting": 10,
+     "logistic_dependence": 11,
+     "bandit_selected_boosting": 10
+    },
+    "final": {
+     "full_signal_boosting": {
+      "score": 0.9292,
+      "alarm": true
+     },
+     "single_null_boosting": {
+      "score": 0.8063,
+      "alarm": true
+     },
+     "logistic_dependence": {
+      "score": 0.8653,
+      "alarm": true
+     },
+     "bandit_selected_boosting": {
+      "score": 0.9608,
+      "alarm": true
+     }
+    }
+   }
+  }
+ ]
+}

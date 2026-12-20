@@ -1,0 +1,1473 @@
+{
+ "config": {
+  "rounds": 6,
+  "pulls": 250,
+  "n_heldout": 60,
+  "explore": 0.3,
+  "far": 0.05,
+  "grid": "small",
+  "n_arms": 25,
+  "seed_shift": 400000
+ },
+ "seeds": {
+  "train_start": 410000,
+  "round_stride": 1000,
+  "cartel_held_out": 450000,
+  "honest_held_out": 460000
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "best_arm": {
+    "inflation": 0.25,
+    "gap": 0.25,
+    "overcharge": 0.1875
+   },
+   "arms": [
+    {
+     "inflation": 0.02,
+     "gap": 0.01,
+     "overcharge": 0.015,
+     "pulls": 7,
+     "evasion_rate": 0.14285714285714285,
+     "mean_reward": 0.002142857142857143
+    },
+    {
+     "inflation": 0.02,
+     "gap": 0.03,
+     "overcharge": 0.015,
+     "pulls": 7,
+     "evasion_rate": 0.14285714285714285,
+     "mean_reward": 0.002142857142857143
+    },
+    {
+     "inflation": 0.02,
+     "gap": 0.08,
+     "overcharge": 0.015,
+     "pulls": 7,
+     "evasion_rate": 0.14285714285714285,
+     "mean_reward": 0.002142857142857143
+    },
+    {
+     "inflation": 0.02,
+     "gap": 0.15,
+     "overcharge": 0.015,
+     "pulls": 8,
+     "evasion_rate": 0.375,
+     "mean_reward": 0.005625
+    },
+    {
+     "inflation": 0.02,
+     "gap": 0.25,
+     "overcharge": 0.015,
+     "pulls": 8,
+     "evasion_rate": 0.625,
+     "mean_reward": 0.009375
+    },
+    {
+     "inflation": 0.05,
+     "gap": 0.01,
+     "overcharge": 0.037500000000000006,
+     "pulls": 7,
+     "evasion_rate": 0.0,
+     "mean_reward": 0.0
+    },
+    {
+     "inflation": 0.05,
+     "gap": 0.03,
+     "overcharge": 0.037500000000000006,
+     "pulls": 7,
+     "evasion_rate": 0.0,
+     "mean_reward": 0.0
+    },
+    {
+     "inflation": 0.05,
+     "gap": 0.08,
+     "overcharge": 0.037500000000000006,
+     "pulls": 7,
+     "evasion_rate": 0.0,
+     "mean_reward": 0.0
+    },
+    {
+     "inflation": 0.05,
+     "gap": 0.15,
+     "overcharge": 0.037500000000000006,
+     "pulls": 8,
+     "evasion_rate": 0.25,
+     "mean_reward": 0.009375000000000001
+    },
+    {
+     "inflation": 0.05,
+     "gap": 0.25,
+     "overcharge": 0.037500000000000006,
+     "pulls": 9,
+     "evasion_rate": 0.6666666666666666,
+     "mean_reward": 0.025000000000000005
+    },
+    {
+     "inflation": 0.1,
+     "gap": 0.01,
+     "overcharge": 0.07500000000000001,
+     "pulls": 7,
+     "evasion_rate": 0.0,
+     "mean_reward": 0.0
+    },
+    {
+     "inflation": 0.1,
+     "gap": 0.03,
+     "overcharge": 0.07500000000000001,
+     "pulls": 7,
+     "evasion_rate": 0.0,
+     "mean_reward": 0.0
+    },
+    {
+     "inflation": 0.1,
+     "gap": 0.08,
+     "overcharge": 0.07500000000000001,
+     "pulls": 8,
+     "evasion_rate": 0.125,
+     "mean_reward": 0.009375000000000001
+    },
+    {
+     "inflation": 0.1,
+     "gap": 0.15,
+     "overcharge": 0.07500000000000001,
+     "pulls": 10,
+     "evasion_rate": 0.5,
+     "mean_reward": 0.037500000000000006
+    },
+    {
+     "inflation": 0.1,
+     "gap": 0.25,
+     "overcharge": 0.07500000000000001,
+     "pulls": 12,
+     "evasion_rate": 0.75,
+     "mean_reward": 0.05625
+    },
+    {
+     "inflation": 0.15,
+     "gap": 0.01,
+     "overcharge": 0.11249999999999999,
+     "pulls": 7,
+     "evasion_rate": 0.0,
+     "mean_reward": 0.0
+    },
+    {
+     "inflation": 0.15,
+     "gap": 0.03,
+     "overcharge": 0.11249999999999999,
+     "pulls": 7,
+     "evasion_rate": 0.0,
+     "mean_reward": 0.0
+    },
+    {
+     "inflation": 0.15,
+     "gap": 0.08,
+     "overcharge": 0.11249999999999999,
+     "pulls": 7,
+     "evasion_rate": 0.0,
+     "mean_reward": 0.0
+    },
+    {
+     "inflation": 0.15,
+     "gap": 0.15,
+     "overcharge": 0.11249999999999999,
+     "pulls": 15,
+     "evasion_rate": 0.6666666666666666,
+     "mean_reward": 0.07500000000000001
+    },
+    {
+     "inflation": 0.15,
+     "gap": 0.25,
+     "overcharge": 0.11249999999999999,
+     "pulls": 16,
+     "evasion_rate": 0.6875,
+     "mean_reward": 0.07734375000000002
+    },
+    {
+     "inflation": 0.25,
+     "gap": 0.01,
+     "overcharge": 0.1875,
+     "pulls": 7,
+     "evasion_rate": 0.0,
+     "mean_reward": 0.0
+    },
+    {
+     "inflation": 0.25,
+     "gap": 0.03,
+     "overcharge": 0.1875,
+     "pulls": 7,
+     "evasion_rate": 0.0,
+     "mean_reward": 0.0
+    },
+    {
+     "inflation": 0.25,
+     "gap": 0.08,
+     "overcharge": 0.1875,
+     "pulls": 7,
+     "evasion_rate": 0.0,
+     "mean_reward": 0.0
+    },
+    {
+     "inflation": 0.25,
+     "gap": 0.15,
+     "overcharge": 0.1875,
+     "pulls": 19,
+     "evasion_rate": 0.5263157894736842,
+     "mean_reward": 0.09868421052631579
+    },
+    {
+     "inflation": 0.25,
+     "gap": 0.25,
+     "overcharge": 0.1875,
+     "pulls": 39,
+     "evasion_rate": 0.7435897435897436,
+     "mean_reward": 0.13942307692307693
+    }
+   ],
+   "tries": 250,
+   "examples_added": 250,
+   "vs_regulator_before_update": {
+    "regulator": {
+     "thresholds": {
+      "full_gbm": 0.8087392447955531,
+      "previous": 0.7614218229230393,
+      "stat_auc": 0.6662928514343467,
+      "rl_screens": 0.81640487715002
+     },
+     "n_train": 800,
+     "n_collusive": 400
+    },
+    "learned_cartel_evasion": 0.6666666666666666,
+    "default_cartel_evasion": 0.3333333333333333,
+    "honest_no_alarm": 0.8833333333333333
+   },
+   "vs_regulator_after_update": {
+    "regulator": {
+     "thresholds": {
+      "full_gbm": 0.8850801199706911,
+      "previous": 0.8730176313226685,
+      "stat_auc": 0.7703082349800412,
+      "rl_screens": 0.8775109166183308
+     },
+     "n_train": 1050,
+     "n_collusive": 650
+    },
+    "learned_cartel_evasion": 0.4666666666666667,
+    "default_cartel_evasion": 0.18333333333333332,
+    "honest_no_alarm": 0.7666666666666667
+   }
+  },
+  {
+   "round": 2,
+   "best_arm": {
+    "inflation": 0.25,
+    "gap": 0.25,
+    "overcharge": 0.1875
+   },
+   "arms": [
+    {
+     "inflation": 0.02,
+     "gap": 0.01,
+     "overcharge": 0.015,
+     "pulls": 8,
+     "evasion_rate": 0.0,
+     "mean_reward": 0.0
+    },
+    {
+     "inflation": 0.02,
+     "gap": 0.03,
+     "overcharge": 0.015,
+     "pulls": 8,
+     "evasion_rate": 0.0,
+     "mean_reward": 0.0
+    },
+    {
+     "inflation": 0.02,
+     "gap": 0.08,
+     "overcharge": 0.015,
+     "pulls": 8,
+     "evasion_rate": 0.0,
+     "mean_reward": 0.0
+    },
+    {
+     "inflation": 0.02,
+     "gap": 0.15,
+     "overcharge": 0.015,
+     "pulls": 9,
+     "evasion_rate": 0.6666666666666666,
+     "mean_reward": 0.01
+    },
+    {
+     "inflation": 0.02,
+     "gap": 0.25,
+     "overcharge": 0.015,
+     "pulls": 9,
+     "evasion_rate": 0.6666666666666666,
+     "mean_reward": 0.01
+    },
+    {
+     "inflation": 0.05,
+     "gap": 0.01,
+     "overcharge": 0.037500000000000006,
+     "pulls": 8,
+     "evasion_rate": 0.0,
+     "mean_reward": 0.0
+    },
+    {
+     "inflation": 0.05,
+     "gap": 0.03,
+     "overcharge": 0.037500000000000006,
+     "pulls": 9,
+     "evasion_rate": 0.1111111111111111,
+     "mean_reward": 0.0041666666666666675
+    },
+    {
+     "inflation": 0.05,
+     "gap": 0.08,
+     "overcharge": 0.037500000000000006,
+     "pulls": 8,
+     "evasion_rate": 0.0,
+     "mean_reward": 0.0
+    },
+    {
+     "inflation": 0.05,
+     "gap": 0.15,
+     "overcharge": 0.037500000000000006,
+     "pulls": 9,
+     "evasion_rate": 0.1111111111111111,
+     "mean_reward": 0.0041666666666666675
+    },
+    {
+     "inflation": 0.05,
+     "gap": 0.25,
+     "overcharge": 0.037500000000000006,
+     "pulls": 10,
+     "evasion_rate": 0.6,
+     "mean_reward": 0.022500000000000003
+    },
+    {
+     "inflation": 0.1,
+     "gap": 0.01,
+     "overcharge": 0.07500000000000001,
+     "pulls": 8,
+     "evasion_rate": 0.0,
+     "mean_reward": 0.0
+    },
+    {
+     "inflation": 0.1,
+     "gap": 0.03,
+     "overcharge": 0.07500000000000001,
+     "pulls": 8,
+     "evasion_rate": 0.0,
+     "mean_reward": 0.0
+    },
+    {
+     "inflation": 0.1,
+     "gap": 0.08,
+     "overcharge": 0.07500000000000001,
+     "pulls": 9,
+     "evasion_rate": 0.1111111111111111,
+     "mean_reward": 0.008333333333333335
+    },
+    {
+     "inflation": 0.1,
+     "gap": 0.15,
+     "overcharge": 0.07500000000000001,
+     "pulls": 13,
+     "evasion_rate": 0.6153846153846154,
+     "mean_reward": 0.04615384615384616
+    },
+    {
+     "inflation": 0.1,
+     "gap": 0.25,
+     "overcharge": 0.07500000000000001,
+     "pulls": 11,
+     "evasion_rate": 0.45454545454545453,
+     "mean_reward": 0.034090909090909095
+    },
+    {
+     "inflation": 0.15,
+     "gap": 0.01,
+     "overcharge": 0.11249999999999999,
+     "pulls": 8,
+     "evasion_rate": 0.0,
+     "mean_reward": 0.0
+    },
+    {
+     "inflation": 0.15,
+     "gap": 0.03,
+     "overcharge": 0.11249999999999999,
+     "pulls": 8,
+     "evasion_rate": 0.0,
+     "mean_reward": 0.0
+    },
+    {
+     "inflation": 0.15,
+     "gap": 0.08,
+     "overcharge": 0.11249999999999999,
+     "pulls": 9,
+     "evasion_rate": 0.1111111111111111,
+     "mean_reward": 0.012499999999999999
+    },
+    {
+     "inflation": 0.15,
+     "gap": 0.15,
+     "overcharge": 0.11249999999999999,
+     "pulls": 14,
+     "evasion_rate": 0.5,
+     "mean_reward": 0.05625000000000001
+    },
+    {
+     "inflation": 0.15,
+     "gap": 0.25,
+     "overcharge": 0.11249999999999999,
+     "pulls": 14,
+     "evasion_rate": 0.5,
+     "mean_reward": 0.05625000000000001
+    },
+    {
+     "inflation": 0.25,
+     "gap": 0.01,
+     "overcharge": 0.1875,
+     "pulls": 8,
+     "evasion_rate": 0.0,
+     "mean_reward": 0.0
+    },
+    {
+     "inflation": 0.25,
+     "gap": 0.03,
+     "overcharge": 0.1875,
+     "pulls": 8,
+     "evasion_rate": 0.0,
+     "mean_reward": 0.0
+    },
+    {
+     "inflation": 0.25,
+     "gap": 0.08,
+     "overcharge": 0.1875,
+     "pulls": 8,
+     "evasion_rate": 0.0,
+     "mean_reward": 0.0
+    },
+    {
+     "inflation": 0.25,
+     "gap": 0.15,
+     "overcharge": 0.1875,
+     "pulls": 13,
+     "evasion_rate": 0.23076923076923078,
+     "mean_reward": 0.04326923076923077
+    },
+    {
+     "inflation": 0.25,
+     "gap": 0.25,
+     "overcharge": 0.1875,
+     "pulls": 25,
+     "evasion_rate": 0.52,
+     "mean_reward": 0.0975
+    }
+   ],
+   "tries": 250,
+   "examples_added": 250,
+   "vs_regulator_before_update": {
+    "regulator": {
+     "thresholds": {
+      "full_gbm": 0.8850801199706911,
+      "previous": 0.8730176313226685,
+      "stat_auc": 0.7703082349800412,
+      "rl_screens": 0.8775109166183308
+     },
+     "n_train": 1050,
+     "n_collusive": 650
+    },
+    "learned_cartel_evasion": 0.4666666666666667,
+    "default_cartel_evasion": 0.18333333333333332,
+    "honest_no_alarm": 0.7666666666666667
+   },
+   "vs_regulator_after_update": {
+    "regulator": {
+     "thresholds": {
+      "full_gbm": 0.9241702388150523,
+      "previous": 0.9287834858654829,
+      "stat_auc": 0.8297859614493716,
+      "rl_screens": 0.9211608337460762
+     },
+     "n_train": 1300,
+     "n_collusive": 900
+    },
+    "learned_cartel_evasion": 0.4,
+    "default_cartel_evasion": 0.18333333333333332,
+    "honest_no_alarm": 0.6833333333333333
+   }
+  },
+  {
+   "round": 3,
+   "best_arm": {
+    "inflation": 0.25,
+    "gap": 0.25,
+    "overcharge": 0.1875
+   },
+   "arms": [
+    {
+     "inflation": 0.02,
+     "gap": 0.01,
+     "overcharge": 0.015,
+     "pulls": 8,
+     "evasion_rate": 0.0,
+     "mean_reward": 0.0
+    },
+    {
+     "inflation": 0.02,
+     "gap": 0.03,
+     "overcharge": 0.015,
+     "pulls": 8,
+     "evasion_rate": 0.0,
+     "mean_reward": 0.0
+    },
+    {
+     "inflation": 0.02,
+     "gap": 0.08,
+     "overcharge": 0.015,
+     "pulls": 8,
+     "evasion_rate": 0.0,
+     "mean_reward": 0.0
+    },
+    {
+     "inflation": 0.02,
+     "gap": 0.15,
+     "overcharge": 0.015,
+     "pulls": 8,
+     "evasion_rate": 0.125,
+     "mean_reward": 0.001875
+    },
+    {
+     "inflation": 0.02,
+     "gap": 0.25,
+     "overcharge": 0.015,
+     "pulls": 9,
+     "evasion_rate": 0.8888888888888888,
+     "mean_reward": 0.013333333333333332
+    },
+    {
+     "inflation": 0.05,
+     "gap": 0.01,
+     "overcharge": 0.037500000000000006,
+     "pulls": 8,
+     "evasion_rate": 0.0,
+     "mean_reward": 0.0
+    },
+    {
+     "inflation": 0.05,
+     "gap": 0.03,
+     "overcharge": 0.037500000000000006,
+     "pulls": 8,
+     "evasion_rate": 0.0,
+     "mean_reward": 0.0
+    },
+    {
+     "inflation": 0.05,
+     "gap": 0.08,
+     "overcharge": 0.037500000000000006,
+     "pulls": 9,
+     "evasion_rate": 0.1111111111111111,
+     "mean_reward": 0.0041666666666666675
+    },
+    {
+     "inflation": 0.05,
+     "gap": 0.15,
+     "overcharge": 0.037500000000000006,
+     "pulls": 10,
+     "evasion_rate": 0.4,
+     "mean_reward": 0.015000000000000003
+    },
+    {
+     "inflation": 0.05,
+     "gap": 0.25,
+     "overcharge": 0.037500000000000006,
+     "pulls": 10,
+     "evasion_rate": 0.5,
+     "mean_reward": 0.018750000000000003
+    },
+    {
+     "inflation": 0.1,
+     "gap": 0.01,
+     "overcharge": 0.07500000000000001,
+     "pulls": 8,
+     "evasion_rate": 0.0,
+     "mean_reward": 0.0
+    },
+    {
+     "inflation": 0.1,
+     "gap": 0.03,
+     "overcharge": 0.07500000000000001,
+     "pulls": 8,
+     "evasion_rate": 0.0,
+     "mean_reward": 0.0
+    },
+    {
+     "inflation": 0.1,
+     "gap": 0.08,
+     "overcharge": 0.07500000000000001,
+     "pulls": 9,
+     "evasion_rate": 0.1111111111111111,
+     "mean_reward": 0.008333333333333335
+    },
+    {
+     "inflation": 0.1,
+     "gap": 0.15,
+     "overcharge": 0.07500000000000001,
+     "pulls": 9,
+     "evasion_rate": 0.1111111111111111,
+     "mean_reward": 0.008333333333333335
+    },
+    {
+     "inflation": 0.1,
+     "gap": 0.25,
+     "overcharge": 0.07500000000000001,
+     "pulls": 11,
+     "evasion_rate": 0.45454545454545453,
+     "mean_reward": 0.034090909090909095
+    },
+    {
+     "inflation": 0.15,
+     "gap": 0.01,
+     "overcharge": 0.11249999999999999,
+     "pulls": 8,
+     "evasion_rate": 0.0,
+     "mean_reward": 0.0
+    },
+    {
+     "inflation": 0.15,
+     "gap": 0.03,
+     "overcharge": 0.11249999999999999,
+     "pulls": 8,
+     "evasion_rate": 0.0,
+     "mean_reward": 0.0
+    },
+    {
+     "inflation": 0.15,
+     "gap": 0.08,
+     "overcharge": 0.11249999999999999,
+     "pulls": 8,
+     "evasion_rate": 0.0,
+     "mean_reward": 0.0
+    },
+    {
+     "inflation": 0.15,
+     "gap": 0.15,
+     "overcharge": 0.11249999999999999,
+     "pulls": 13,
+     "evasion_rate": 0.38461538461538464,
+     "mean_reward": 0.04326923076923077
+    },
+    {
+     "inflation": 0.15,
+     "gap": 0.25,
+     "overcharge": 0.11249999999999999,
+     "pulls": 13,
+     "evasion_rate": 0.38461538461538464,
+     "mean_reward": 0.04326923076923077
+    },
+    {
+     "inflation": 0.25,
+     "gap": 0.01,
+     "overcharge": 0.1875,
+     "pulls": 8,
+     "evasion_rate": 0.0,
+     "mean_reward": 0.0
+    },
+    {
+     "inflation": 0.25,
+     "gap": 0.03,
+     "overcharge": 0.1875,
+     "pulls": 10,
+     "evasion_rate": 0.1,
+     "mean_reward": 0.01875
+    },
+    {
+     "inflation": 0.25,
+     "gap": 0.08,
+     "overcharge": 0.1875,
+     "pulls": 10,
+     "evasion_rate": 0.1,
+     "mean_reward": 0.01875
+    },
+    {
+     "inflation": 0.25,
+     "gap": 0.15,
+     "overcharge": 0.1875,
+     "pulls": 13,
+     "evasion_rate": 0.23076923076923078,
+     "mean_reward": 0.04326923076923077
+    },
+    {
+     "inflation": 0.25,
+     "gap": 0.25,
+     "overcharge": 0.1875,
+     "pulls": 28,
+     "evasion_rate": 0.5357142857142857,
+     "mean_reward": 0.10044642857142858
+    }
+   ],
+   "tries": 250,
+   "examples_added": 250,
+   "vs_regulator_before_update": {
+    "regulator": {
+     "thresholds": {
+      "full_gbm": 0.9241702388150523,
+      "previous": 0.9287834858654829,
+      "stat_auc": 0.8297859614493716,
+      "rl_screens": 0.9211608337460762
+     },
+     "n_train": 1300,
+     "n_collusive": 900
+    },
+    "learned_cartel_evasion": 0.4,
+    "default_cartel_evasion": 0.18333333333333332,
+    "honest_no_alarm": 0.6833333333333333
+   },
+   "vs_regulator_after_update": {
+    "regulator": {
+     "thresholds": {
+      "full_gbm": 0.9326277483456596,
+      "previous": 0.9385209490373585,
+      "stat_auc": 0.8686652488054318,
+      "rl_screens": 0.938094767779506
+     },
+     "n_train": 1550,
+     "n_collusive": 1150
+    },
+    "learned_cartel_evasion": 0.36666666666666664,
+    "default_cartel_evasion": 0.11666666666666667,
+    "honest_no_alarm": 0.7666666666666667
+   }
+  },
+  {
+   "round": 4,
+   "best_arm": {
+    "inflation": 0.25,
+    "gap": 0.25,
+    "overcharge": 0.1875
+   },
+   "arms": [
+    {
+     "inflation": 0.02,
+     "gap": 0.01,
+     "overcharge": 0.015,
+     "pulls": 9,
+     "evasion_rate": 0.0,
+     "mean_reward": 0.0
+    },
+    {
+     "inflation": 0.02,
+     "gap": 0.03,
+     "overcharge": 0.015,
+     "pulls": 9,
+     "evasion_rate": 0.0,
+     "mean_reward": 0.0
+    },
+    {
+     "inflation": 0.02,
+     "gap": 0.08,
+     "overcharge": 0.015,
+     "pulls": 9,
+     "evasion_rate": 0.2222222222222222,
+     "mean_reward": 0.003333333333333333
+    },
+    {
+     "inflation": 0.02,
+     "gap": 0.15,
+     "overcharge": 0.015,
+     "pulls": 9,
+     "evasion_rate": 0.2222222222222222,
+     "mean_reward": 0.003333333333333333
+    },
+    {
+     "inflation": 0.02,
+     "gap": 0.25,
+     "overcharge": 0.015,
+     "pulls": 9,
+     "evasion_rate": 0.3333333333333333,
+     "mean_reward": 0.005
+    },
+    {
+     "inflation": 0.05,
+     "gap": 0.01,
+     "overcharge": 0.037500000000000006,
+     "pulls": 9,
+     "evasion_rate": 0.0,
+     "mean_reward": 0.0
+    },
+    {
+     "inflation": 0.05,
+     "gap": 0.03,
+     "overcharge": 0.037500000000000006,
+     "pulls": 9,
+     "evasion_rate": 0.0,
+     "mean_reward": 0.0
+    },
+    {
+     "inflation": 0.05,
+     "gap": 0.08,
+     "overcharge": 0.037500000000000006,
+     "pulls": 9,
+     "evasion_rate": 0.0,
+     "mean_reward": 0.0
+    },
+    {
+     "inflation": 0.05,
+     "gap": 0.15,
+     "overcharge": 0.037500000000000006,
+     "pulls": 9,
+     "evasion_rate": 0.3333333333333333,
+     "mean_reward": 0.012500000000000002
+    },
+    {
+     "inflation": 0.05,
+     "gap": 0.25,
+     "overcharge": 0.037500000000000006,
+     "pulls": 10,
+     "evasion_rate": 0.5,
+     "mean_reward": 0.018750000000000003
+    },
+    {
+     "inflation": 0.1,
+     "gap": 0.01,
+     "overcharge": 0.07500000000000001,
+     "pulls": 9,
+     "evasion_rate": 0.0,
+     "mean_reward": 0.0
+    },
+    {
+     "inflation": 0.1,
+     "gap": 0.03,
+     "overcharge": 0.07500000000000001,
+     "pulls": 9,
+     "evasion_rate": 0.0,
+     "mean_reward": 0.0
+    },
+    {
+     "inflation": 0.1,
+     "gap": 0.08,
+     "overcharge": 0.07500000000000001,
+     "pulls": 9,
+     "evasion_rate": 0.0,
+     "mean_reward": 0.0
+    },
+    {
+     "inflation": 0.1,
+     "gap": 0.15,
+     "overcharge": 0.07500000000000001,
+     "pulls": 9,
+     "evasion_rate": 0.0,
+     "mean_reward": 0.0
+    },
+    {
+     "inflation": 0.1,
+     "gap": 0.25,
+     "overcharge": 0.07500000000000001,
+     "pulls": 13,
+     "evasion_rate": 0.6153846153846154,
+     "mean_reward": 0.04615384615384616
+    },
+    {
+     "inflation": 0.15,
+     "gap": 0.01,
+     "overcharge": 0.11249999999999999,
+     "pulls": 9,
+     "evasion_rate": 0.0,
+     "mean_reward": 0.0
+    },
+    {
+     "inflation": 0.15,
+     "gap": 0.03,
+     "overcharge": 0.11249999999999999,
+     "pulls": 9,
+     "evasion_rate": 0.0,
+     "mean_reward": 0.0
+    },
+    {
+     "inflation": 0.15,
+     "gap": 0.08,
+     "overcharge": 0.11249999999999999,
+     "pulls": 10,
+     "evasion_rate": 0.2,
+     "mean_reward": 0.0225
+    },
+    {
+     "inflation": 0.15,
+     "gap": 0.15,
+     "overcharge": 0.11249999999999999,
+     "pulls": 14,
+     "evasion_rate": 0.42857142857142855,
+     "mean_reward": 0.048214285714285716
+    },
+    {
+     "inflation": 0.15,
+     "gap": 0.25,
+     "overcharge": 0.11249999999999999,
+     "pulls": 16,
+     "evasion_rate": 0.5625,
+     "mean_reward": 0.06328125000000001
+    },
+    {
+     "inflation": 0.25,
+     "gap": 0.01,
+     "overcharge": 0.1875,
+     "pulls": 9,
+     "evasion_rate": 0.0,
+     "mean_reward": 0.0
+    },
+    {
+     "inflation": 0.25,
+     "gap": 0.03,
+     "overcharge": 0.1875,
+     "pulls": 9,
+     "evasion_rate": 0.0,
+     "mean_reward": 0.0
+    },
+    {
+     "inflation": 0.25,
+     "gap": 0.08,
+     "overcharge": 0.1875,
+     "pulls": 9,
+     "evasion_rate": 0.0,
+     "mean_reward": 0.0
+    },
+    {
+     "inflation": 0.25,
+     "gap": 0.15,
+     "overcharge": 0.1875,
+     "pulls": 8,
+     "evasion_rate": 0.0,
+     "mean_reward": 0.0
+    },
+    {
+     "inflation": 0.25,
+     "gap": 0.25,
+     "overcharge": 0.1875,
+     "pulls": 17,
+     "evasion_rate": 0.35294117647058826,
+     "mean_reward": 0.0661764705882353
+    }
+   ],
+   "tries": 250,
+   "examples_added": 250,
+   "vs_regulator_before_update": {
+    "regulator": {
+     "thresholds": {
+      "full_gbm": 0.9326277483456596,
+      "previous": 0.9385209490373585,
+      "stat_auc": 0.8686652488054318,
+      "rl_screens": 0.938094767779506
+     },
+     "n_train": 1550,
+     "n_collusive": 1150
+    },
+    "learned_cartel_evasion": 0.36666666666666664,
+    "default_cartel_evasion": 0.11666666666666667,
+    "honest_no_alarm": 0.7666666666666667
+   },
+   "vs_regulator_after_update": {
+    "regulator": {
+     "thresholds": {
+      "full_gbm": 0.9458359958037389,
+      "previous": 0.9480504441265258,
+      "stat_auc": 0.89072516075106,
+      "rl_screens": 0.945232216212993
+     },
+     "n_train": 1800,
+     "n_collusive": 1400
+    },
+    "learned_cartel_evasion": 0.4166666666666667,
+    "default_cartel_evasion": 0.13333333333333333,
+    "honest_no_alarm": 0.7
+   }
+  },
+  {
+   "round": 5,
+   "best_arm": {
+    "inflation": 0.25,
+    "gap": 0.25,
+    "overcharge": 0.1875
+   },
+   "arms": [
+    {
+     "inflation": 0.02,
+     "gap": 0.01,
+     "overcharge": 0.015,
+     "pulls": 9,
+     "evasion_rate": 0.0,
+     "mean_reward": 0.0
+    },
+    {
+     "inflation": 0.02,
+     "gap": 0.03,
+     "overcharge": 0.015,
+     "pulls": 9,
+     "evasion_rate": 0.0,
+     "mean_reward": 0.0
+    },
+    {
+     "inflation": 0.02,
+     "gap": 0.08,
+     "overcharge": 0.015,
+     "pulls": 9,
+     "evasion_rate": 0.0,
+     "mean_reward": 0.0
+    },
+    {
+     "inflation": 0.02,
+     "gap": 0.15,
+     "overcharge": 0.015,
+     "pulls": 9,
+     "evasion_rate": 0.2222222222222222,
+     "mean_reward": 0.003333333333333333
+    },
+    {
+     "inflation": 0.02,
+     "gap": 0.25,
+     "overcharge": 0.015,
+     "pulls": 9,
+     "evasion_rate": 0.5555555555555556,
+     "mean_reward": 0.008333333333333333
+    },
+    {
+     "inflation": 0.05,
+     "gap": 0.01,
+     "overcharge": 0.037500000000000006,
+     "pulls": 9,
+     "evasion_rate": 0.0,
+     "mean_reward": 0.0
+    },
+    {
+     "inflation": 0.05,
+     "gap": 0.03,
+     "overcharge": 0.037500000000000006,
+     "pulls": 9,
+     "evasion_rate": 0.0,
+     "mean_reward": 0.0
+    },
+    {
+     "inflation": 0.05,
+     "gap": 0.08,
+     "overcharge": 0.037500000000000006,
+     "pulls": 9,
+     "evasion_rate": 0.1111111111111111,
+     "mean_reward": 0.0041666666666666675
+    },
+    {
+     "inflation": 0.05,
+     "gap": 0.15,
+     "overcharge": 0.037500000000000006,
+     "pulls": 9,
+     "evasion_rate": 0.3333333333333333,
+     "mean_reward": 0.012500000000000002
+    },
+    {
+     "inflation": 0.05,
+     "gap": 0.25,
+     "overcharge": 0.037500000000000006,
+     "pulls": 11,
+     "evasion_rate": 0.6363636363636364,
+     "mean_reward": 0.023863636363636368
+    },
+    {
+     "inflation": 0.1,
+     "gap": 0.01,
+     "overcharge": 0.07500000000000001,
+     "pulls": 9,
+     "evasion_rate": 0.0,
+     "mean_reward": 0.0
+    },
+    {
+     "inflation": 0.1,
+     "gap": 0.03,
+     "overcharge": 0.07500000000000001,
+     "pulls": 8,
+     "evasion_rate": 0.0,
+     "mean_reward": 0.0
+    },
+    {
+     "inflation": 0.1,
+     "gap": 0.08,
+     "overcharge": 0.07500000000000001,
+     "pulls": 8,
+     "evasion_rate": 0.0,
+     "mean_reward": 0.0
+    },
+    {
+     "inflation": 0.1,
+     "gap": 0.15,
+     "overcharge": 0.07500000000000001,
+     "pulls": 10,
+     "evasion_rate": 0.3,
+     "mean_reward": 0.022500000000000003
+    },
+    {
+     "inflation": 0.1,
+     "gap": 0.25,
+     "overcharge": 0.07500000000000001,
+     "pulls": 12,
+     "evasion_rate": 0.4166666666666667,
+     "mean_reward": 0.03125000000000001
+    },
+    {
+     "inflation": 0.15,
+     "gap": 0.01,
+     "overcharge": 0.11249999999999999,
+     "pulls": 8,
+     "evasion_rate": 0.0,
+     "mean_reward": 0.0
+    },
+    {
+     "inflation": 0.15,
+     "gap": 0.03,
+     "overcharge": 0.11249999999999999,
+     "pulls": 8,
+     "evasion_rate": 0.0,
+     "mean_reward": 0.0
+    },
+    {
+     "inflation": 0.15,
+     "gap": 0.08,
+     "overcharge": 0.11249999999999999,
+     "pulls": 8,
+     "evasion_rate": 0.0,
+     "mean_reward": 0.0
+    },
+    {
+     "inflation": 0.15,
+     "gap": 0.15,
+     "overcharge": 0.11249999999999999,
+     "pulls": 8,
+     "evasion_rate": 0.0,
+     "mean_reward": 0.0
+    },
+    {
+     "inflation": 0.15,
+     "gap": 0.25,
+     "overcharge": 0.11249999999999999,
+     "pulls": 18,
+     "evasion_rate": 0.6111111111111112,
+     "mean_reward": 0.06875000000000002
+    },
+    {
+     "inflation": 0.25,
+     "gap": 0.01,
+     "overcharge": 0.1875,
+     "pulls": 8,
+     "evasion_rate": 0.0,
+     "mean_reward": 0.0
+    },
+    {
+     "inflation": 0.25,
+     "gap": 0.03,
+     "overcharge": 0.1875,
+     "pulls": 8,
+     "evasion_rate": 0.0,
+     "mean_reward": 0.0
+    },
+    {
+     "inflation": 0.25,
+     "gap": 0.08,
+     "overcharge": 0.1875,
+     "pulls": 8,
+     "evasion_rate": 0.0,
+     "mean_reward": 0.0
+    },
+    {
+     "inflation": 0.25,
+     "gap": 0.15,
+     "overcharge": 0.1875,
+     "pulls": 17,
+     "evasion_rate": 0.35294117647058826,
+     "mean_reward": 0.0661764705882353
+    },
+    {
+     "inflation": 0.25,
+     "gap": 0.25,
+     "overcharge": 0.1875,
+     "pulls": 20,
+     "evasion_rate": 0.4,
+     "mean_reward": 0.075
+    }
+   ],
+   "tries": 250,
+   "examples_added": 250,
+   "vs_regulator_before_update": {
+    "regulator": {
+     "thresholds": {
+      "full_gbm": 0.9458359958037389,
+      "previous": 0.9480504441265258,
+      "stat_auc": 0.89072516075106,
+      "rl_screens": 0.945232216212993
+     },
+     "n_train": 1800,
+     "n_collusive": 1400
+    },
+    "learned_cartel_evasion": 0.4166666666666667,
+    "default_cartel_evasion": 0.13333333333333333,
+    "honest_no_alarm": 0.7
+   },
+   "vs_regulator_after_update": {
+    "regulator": {
+     "thresholds": {
+      "full_gbm": 0.954340357114364,
+      "previous": 0.9618861586903324,
+      "stat_auc": 0.9103254662010153,
+      "rl_screens": 0.9539874435660904
+     },
+     "n_train": 2050,
+     "n_collusive": 1650
+    },
+    "learned_cartel_evasion": 0.4,
+    "default_cartel_evasion": 0.13333333333333333,
+    "honest_no_alarm": 0.7
+   }
+  },
+  {
+   "round": 6,
+   "best_arm": {
+    "inflation": 0.25,
+    "gap": 0.25,
+    "overcharge": 0.1875
+   },
+   "arms": [
+    {
+     "inflation": 0.02,
+     "gap": 0.01,
+     "overcharge": 0.015,
+     "pulls": 9,
+     "evasion_rate": 0.0,
+     "mean_reward": 0.0
+    },
+    {
+     "inflation": 0.02,
+     "gap": 0.03,
+     "overcharge": 0.015,
+     "pulls": 9,
+     "evasion_rate": 0.0,
+     "mean_reward": 0.0
+    },
+    {
+     "inflation": 0.02,
+     "gap": 0.08,
+     "overcharge": 0.015,
+     "pulls": 9,
+     "evasion_rate": 0.2222222222222222,
+     "mean_reward": 0.003333333333333333
+    },
+    {
+     "inflation": 0.02,
+     "gap": 0.15,
+     "overcharge": 0.015,
+     "pulls": 9,
+     "evasion_rate": 0.2222222222222222,
+     "mean_reward": 0.003333333333333333
+    },
+    {
+     "inflation": 0.02,
+     "gap": 0.25,
+     "overcharge": 0.015,
+     "pulls": 9,
+     "evasion_rate": 0.5555555555555556,
+     "mean_reward": 0.008333333333333333
+    },
+    {
+     "inflation": 0.05,
+     "gap": 0.01,
+     "overcharge": 0.037500000000000006,
+     "pulls": 9,
+     "evasion_rate": 0.0,
+     "mean_reward": 0.0
+    },
+    {
+     "inflation": 0.05,
+     "gap": 0.03,
+     "overcharge": 0.037500000000000006,
+     "pulls": 9,
+     "evasion_rate": 0.0,
+     "mean_reward": 0.0
+    },
+    {
+     "inflation": 0.05,
+     "gap": 0.08,
+     "overcharge": 0.037500000000000006,
+     "pulls": 9,
+     "evasion_rate": 0.1111111111111111,
+     "mean_reward": 0.0041666666666666675
+    },
+    {
+     "inflation": 0.05,
+     "gap": 0.15,
+     "overcharge": 0.037500000000000006,
+     "pulls": 9,
+     "evasion_rate": 0.3333333333333333,
+     "mean_reward": 0.012500000000000002
+    },
+    {
+     "inflation": 0.05,
+     "gap": 0.25,
+     "overcharge": 0.037500000000000006,
+     "pulls": 9,
+     "evasion_rate": 0.3333333333333333,
+     "mean_reward": 0.012500000000000002
+    },
+    {
+     "inflation": 0.1,
+     "gap": 0.01,
+     "overcharge": 0.07500000000000001,
+     "pulls": 9,
+     "evasion_rate": 0.0,
+     "mean_reward": 0.0
+    },
+    {
+     "inflation": 0.1,
+     "gap": 0.03,
+     "overcharge": 0.07500000000000001,
+     "pulls": 9,
+     "evasion_rate": 0.0,
+     "mean_reward": 0.0
+    },
+    {
+     "inflation": 0.1,
+     "gap": 0.08,
+     "overcharge": 0.07500000000000001,
+     "pulls": 9,
+     "evasion_rate": 0.0,
+     "mean_reward": 0.0
+    },
+    {
+     "inflation": 0.1,
+     "gap": 0.15,
+     "overcharge": 0.07500000000000001,
+     "pulls": 10,
+     "evasion_rate": 0.3,
+     "mean_reward": 0.022500000000000003
+    },
+    {
+     "inflation": 0.1,
+     "gap": 0.25,
+     "overcharge": 0.07500000000000001,
+     "pulls": 12,
+     "evasion_rate": 0.4166666666666667,
+     "mean_reward": 0.03125000000000001
+    },
+    {
+     "inflation": 0.15,
+     "gap": 0.01,
+     "overcharge": 0.11249999999999999,
+     "pulls": 9,
+     "evasion_rate": 0.0,
+     "mean_reward": 0.0
+    },
+    {
+     "inflation": 0.15,
+     "gap": 0.03,
+     "overcharge": 0.11249999999999999,
+     "pulls": 8,
+     "evasion_rate": 0.0,
+     "mean_reward": 0.0
+    },
+    {
+     "inflation": 0.15,
+     "gap": 0.08,
+     "overcharge": 0.11249999999999999,
+     "pulls": 8,
+     "evasion_rate": 0.0,
+     "mean_reward": 0.0
+    },
+    {
+     "inflation": 0.15,
+     "gap": 0.15,
+     "overcharge": 0.11249999999999999,
+     "pulls": 9,
+     "evasion_rate": 0.1111111111111111,
+     "mean_reward": 0.012499999999999999
+    },
+    {
+     "inflation": 0.15,
+     "gap": 0.25,
+     "overcharge": 0.11249999999999999,
+     "pulls": 11,
+     "evasion_rate": 0.2727272727272727,
+     "mean_reward": 0.030681818181818178
+    },
+    {
+     "inflation": 0.25,
+     "gap": 0.01,
+     "overcharge": 0.1875,
+     "pulls": 8,
+     "evasion_rate": 0.0,
+     "mean_reward": 0.0
+    },
+    {
+     "inflation": 0.25,
+     "gap": 0.03,
+     "overcharge": 0.1875,
+     "pulls": 10,
+     "evasion_rate": 0.1,
+     "mean_reward": 0.01875
+    },
+    {
+     "inflation": 0.25,
+     "gap": 0.08,
+     "overcharge": 0.1875,
+     "pulls": 8,
+     "evasion_rate": 0.0,
+     "mean_reward": 0.0
+    },
+    {
+     "inflation": 0.25,
+     "gap": 0.15,
+     "overcharge": 0.1875,
+     "pulls": 14,
+     "evasion_rate": 0.2857142857142857,
+     "mean_reward": 0.05357142857142857
+    },
+    {
+     "inflation": 0.25,
+     "gap": 0.25,
+     "overcharge": 0.1875,
+     "pulls": 26,
+     "evasion_rate": 0.5,
+     "mean_reward": 0.09375
+    }
+   ],
+   "tries": 250,
+   "examples_added": 250,
+   "vs_regulator_before_update": {
+    "regulator": {
+     "thresholds": {
+      "full_gbm": 0.954340357114364,
+      "previous": 0.9618861586903324,
+      "stat_auc": 0.9103254662010153,
+      "rl_screens": 0.9539874435660904
+     },
+     "n_train": 2050,
+     "n_collusive": 1650
+    },
+    "learned_cartel_evasion": 0.4,
+    "default_cartel_evasion": 0.13333333333333333,
+    "honest_no_alarm": 0.7
+   },
+   "vs_regulator_after_update": {
+    "regulator": {
+     "thresholds": {
+      "full_gbm": 0.9611155794866889,
+      "previous": 0.9672167412778453,
+      "stat_auc": 0.9230071800109269,
+      "rl_screens": 0.9588294465084862
+     },
+     "n_train": 2300,
+     "n_collusive": 1900
+    },
+    "learned_cartel_evasion": 0.35,
+    "default_cartel_evasion": 0.13333333333333333,
+    "honest_no_alarm": 0.7166666666666667
+   }
+  }
+ ],
+ "seconds": 741
+}

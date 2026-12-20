@@ -1,0 +1,104 @@
+{
+ "first_price": {
+  "rule": "first_price",
+  "text": "The lowest bid wins and is paid what it bid.",
+  "kinds": {
+   "honest": {
+    "n": 20,
+    "price": 0.985592210296802,
+    "price_se": 0.023237440611039526,
+    "alarm_rate": 0.1
+   },
+   "default_cartel": {
+    "n": 20,
+    "price": 0.995916082137936,
+    "price_se": 0.02057429150213088,
+    "alarm_rate": 0.95,
+    "overcharge": 0.010474790418671276,
+    "overcharge_ci": [
+     -0.04876192950763822,
+     0.07073978217295065
+    ]
+   },
+   "learned_cartel": {
+    "n": 20,
+    "price": 1.0378345386505559,
+    "price_se": 0.01982593512465671,
+    "alarm_rate": 0.5,
+    "overcharge": 0.0530060280590301,
+    "overcharge_ci": [
+     -0.00394457646120632,
+     0.11697948461055244
+    ]
+   }
+  }
+ },
+ "average_bid": {
+  "rule": "average_bid",
+  "text": "Italian-style: bids far from the average are dropped and the winner is picked near the average, so lowballing does not win.",
+  "kinds": {
+   "honest": {
+    "n": 20,
+    "price": 1.1543098101235907,
+    "price_se": 0.01910097884579745,
+    "alarm_rate": 0.15
+   },
+   "default_cartel": {
+    "n": 20,
+    "price": 1.1229696869581802,
+    "price_se": 0.023191019148027722,
+    "alarm_rate": 1.0,
+    "overcharge": -0.02715053003149559,
+    "overcharge_ci": [
+     -0.0749103377430981,
+     0.02135121185980926
+    ]
+   },
+   "learned_cartel": {
+    "n": 20,
+    "price": 1.2267761310556806,
+    "price_se": 0.016789685752298084,
+    "alarm_rate": 0.55,
+    "overcharge": 0.06277891801364066,
+    "overcharge_ci": [
+     0.020600253369488418,
+     0.10588904979603685
+    ]
+   }
+  }
+ },
+ "price_floor": {
+  "rule": "price_floor",
+  "text": "Japanese-style: bids below a floor (90 to 95% of the estimate) are lifted to just above it.",
+  "kinds": {
+   "honest": {
+    "n": 20,
+    "price": 1.028768581570162,
+    "price_se": 0.016277306140898503,
+    "alarm_rate": 0.5
+   },
+   "default_cartel": {
+    "n": 20,
+    "price": 1.0312658221285464,
+    "price_se": 0.014646423493557399,
+    "alarm_rate": 1.0,
+    "overcharge": 0.0024274074880601404,
+    "overcharge_ci": [
+     -0.03823149923153207,
+     0.04407113224532911
+    ]
+   },
+   "learned_cartel": {
+    "n": 20,
+    "price": 1.068879728626718,
+    "price_se": 0.016432275306052478,
+    "alarm_rate": 0.5,
+    "overcharge": 0.03898947516003681,
+    "overcharge_ci": [
+     -0.001826925393005982,
+     0.0839970492472955
+    ]
+   }
+  }
+ }
+}

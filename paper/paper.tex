@@ -1,0 +1,213 @@
+%%% The Auction Desk, AAMAS 2027 Demonstration Track
+%%% Based on the official LaTeX template for AAMAS-2027.
+%%% Needs in the same project: aamas.cls, ACM-Reference-Format.bst, by.pdf,
+%%% refs.bib and the folder figures/.
+
+\documentclass[sigconf]{aamas}
+
+\usepackage{balance} % for balancing columns on the final page
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%% AAMAS-2027 copyright block
+
+\makeatletter
+\gdef\@copyrightpermission{
+  \begin{minipage}{0.2\columnwidth}
+   \href{https://creativecommons.org/licenses/by/4.0/}{\includegraphics[width=0.90\textwidth]{by}}
+  \end{minipage}\hfill
+  \begin{minipage}{0.8\columnwidth}
+   \href{https://creativecommons.org/licenses/by/4.0/}{This work is licensed under a Creative Commons Attribution International 4.0 License.}
+  \end{minipage}
+  \vspace{5pt}
+}
+\makeatother
+
+\setcopyright{ifaamas}
+\acmConference[AAMAS 2027]{Proc.\@ of the 26th International Conference
+on Autonomous Agents and Multiagent Systems (AAMAS 2027)}{3--7 May 2027}
+{Hanoi, Vietnam}{M.~Baldoni, F.~Fang, W.~Yeoh, N.~Yorke-Smith (eds.)}
+\copyrightyear{2027}
+\acmYear{2027}
+\acmDOI{}
+\acmPrice{}
+\acmISBN{}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\usepackage{booktabs} % rules in Table 1
+
+% Bold run-in headings that all start at the left margin.
+\newcommand{\flushpar}{\par\addvspace{0pt plus 3pt}\noindent\ignorespaces}
+\newcommand{\runin}[1]{\flushpar\textbf{#1}}
+
+\begin{document}
+
+\title[Demonstration Track]{The Auction Desk: A Multi-Agent Testbed for Bid-Rigging Detection}
+\subtitle{Demonstration Track}
+
+\author{Lohit Vijayabaskar}
+\affiliation{
+  \institution{Birla Institute of Technology and Science, Pilani, Hyderabad Campus}
+  \city{Hyderabad}
+  \country{India}}
+\email{f20230778@hyderabad.bits-pilani.ac.in}
+
+\author{Tarun Pradeep Krishnamurthy}
+\affiliation{
+  \institution{Birla Institute of Technology and Science, Pilani, Hyderabad Campus}
+  \city{Hyderabad}
+  \country{India}}
+\email{f20230398@hyderabad.bits-pilani.ac.in}
+
+\author{Jayati Deshmukh}
+\affiliation{
+  \institution{Birla Institute of Technology and Science, Pilani, Hyderabad Campus}
+  \city{Hyderabad}
+  \country{India}}
+\email{jayati.deshmukh@hyderabad.bits-pilani.ac.in}
+
+\begin{abstract}
+The concept of an auction rests on a simple promise: every bidder competes independently, and the best offer wins.
+However, cartels break this promise, and when a public authority, such as a country's road agency, opens the sealed bids,
+every price may look plausible even though the winner has already been decided through collusion. We present the Auction
+Desk, an interactive multi-agent environment that plays out this conflict. Bidding firms are simulated as agents, some of
+which form a cartel, and a cartel agent learns how far it can raise prices without being caught. The regulator watches every
+tender and relies on our four detectors, which look beyond the prices in a single tender and ask which bidding agents move
+together across many tenders. On simulated markets with collusion schemes absent from their training, they reach a mean AUC of
+0.848 to 0.864, against 0.806 for the best of nine published methods that we re-implemented. When the cartel agent learns
+to evade them, a regulator that retrains recovers part of the lost ground.
+\end{abstract}
+
+\keywords{Collusion Detection; Procurement Auctions; Adaptive Adversaries; Multi-Agent Simulation}
+
+\maketitle
+
+% Same header on every page, the first one included
+\fancypagestyle{demopages}{\fancyhf{}%
+  \renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0pt}%
+  \fancyhead[L]{\sffamily\footnotesize Demonstration Track}%
+  \fancyhead[R]{\sffamily\footnotesize AAMAS 2027, 3--7 May 2027, Hanoi, Vietnam}}
+\pagestyle{demopages}
+\thispagestyle{demopages}
+
+\section{Introduction and Background}
+There are various settings in real life and in economics where multiple independent agents interact repeatedly. A procurement auction is one such instance where agents bid and set prices~\cite{calvano2020artificial,porter1993detection}. In these environments, detecting and preventing collusion is necessary to ensure fair competition~\cite{bajari2003deciding,imhof2018screening}. There are however some inherent challenges to detecting collusion. Firstly, collusive behaviour can emerge among learning agents without any explicit communication~\cite{calvano2020artificial}. Secondly, cartels are often incomplete and change over sequential rounds~\cite{conley2016detecting,wallimann2023machine}. Finally, collusive norms and cognitive biases complicate how bidding strategies change and evolve over time, with multiple rounds~\cite{morofuji2026government,morofuji2023carrot,peng2022break}.
+
+Existing detection methods include statistical variance screens~\cite{abrantes2006variance,imhof2018screening}, econometric tests~\cite{bajari2003deciding,porter1993detection}, network-based cartel analysis~\cite{wachs2019network}, machine learning classifiers trained on bidding patterns~\cite{rodriguez2022collusion,huber2019machine,wallimann2023machine}, and simulation and multi-agent based approaches used to study bid-rigging norms~\cite{idowu2026mapping,morofuji2026government,morofuji2023carrot}.
+
+The motivation behind this work is to move beyond static, post-hoc auction analysis toward sequential detection using a learning detector. Static screens often struggle to capture evolving strategies in real time. We make use of sequential decision-making frameworks such as multi-armed bandits~\cite{auer2002finite}. This demo presents four unique detectors as well as an interactive failure testing environment for other published detectors too~\cite{abrantes2006variance,conley2016detecting,fazekas2026public,hamilton1989new,huber2019machine,hyytinen2018cartels,imhof2018screening,liu2008isolation,silveira2023you,wachs2019network}. Our demo video is available here: TBA.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.78\textwidth]{figures/architecture_wide.pdf}
+  \caption{Architecture of the Auction Desk. Our detectors are in green, published methods in grey and the adaptive loops in red.}
+  \Description{Block diagram from market set-up and cartel agent, through the simulator, public record, signal groups and detectors, to the alarms and the desk, with two red feedback loops.}
+  \label{fig:arch}
+\end{figure*}
+\begin{table*}[t]
+  \centering\footnotesize
+  \renewcommand{\arraystretch}{0.9}
+  \setlength{\tabcolsep}{4.6pt}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l l cccccccc@{}}
+    \toprule
+    Detector & Mean over schemes & \shortstack{Price\\fixing} & \shortstack{Comple-\\mentary} & \shortstack{Rotation} & \shortstack{Cover\\bidding} & \shortstack{Inter-\\mittent} & \shortstack{Noisy} & \shortstack{Suppres-\\sion} & \shortstack{Small\\cartel} \\
+    \midrule
+    \multicolumn{10}{@{}l}{\emph{Ours}} \\
+    Logistic Dependence* & \textbf{0.864} [0.856, 0.871] & \textbf{0.972} & 0.932 & \textbf{0.962} & \textbf{0.946} & \textbf{0.866} & \textbf{0.809} & \textbf{0.752} & \textbf{0.673} \\
+    Bandit-Selected Boosting & 0.863 [0.855, 0.871] & \textbf{0.972} & \textbf{0.957} & 0.952 & \textbf{0.946} & 0.857 & 0.798 & 0.751 & 0.672 \\
+    Full-Signal Boosting & 0.862 [0.853, 0.871] & \textbf{0.972} & \textbf{0.957} & 0.951 & 0.945 & 0.856 & 0.794 & 0.751 & 0.668 \\
+    Single-Null Boosting & 0.848 [0.839, 0.855] & 0.954 & 0.936 & 0.945 & 0.939 & 0.841 & 0.785 & 0.740 & 0.647 \\
+    \midrule
+    \multicolumn{10}{@{}l}{\emph{Published}} \\
+    Machine-learning screens~\cite{huber2019machine} & 0.806 [0.795, 0.816] & 0.888 & 0.845 & 0.930 & 0.884 & 0.824 & 0.799 & 0.714 & 0.562 \\
+    Relative distance~\cite{imhof2018screening} & 0.676 [0.662, 0.691] & 0.686 & 0.694 & 0.754 & 0.715 & 0.657 & 0.614 & 0.744 & 0.544 \\
+    Variance screen~\cite{abrantes2006variance} & 0.651 [0.633, 0.670] & 0.677 & 0.635 & 0.664 & 0.760 & 0.633 & 0.656 & 0.657 & 0.525 \\
+    Isolation forest~\cite{liu2008isolation} & 0.622 [0.603, 0.643] & 0.727 & 0.621 & 0.739 & 0.698 & 0.572 & 0.567 & 0.585 & 0.471 \\
+    Mixture clustering~\cite{silveira2023you} & 0.592 [0.568, 0.616] & 0.576 & 0.651 & 0.675 & 0.670 & 0.564 & 0.541 & 0.550 & 0.506 \\
+    Benford test~\cite{fazekas2026public} & 0.582 [0.566, 0.597] & 0.634 & 0.628 & 0.639 & 0.604 & 0.532 & 0.496 & 0.622 & 0.501 \\
+    Co-bidding network~\cite{wachs2019network} & 0.508 [0.491, 0.523] & 0.505 & 0.513 & 0.512 & 0.508 & 0.489 & 0.531 & 0.493 & 0.510 \\
+    Bayesian sequential~\cite{hamilton1989new,hyytinen2018cartels} & 0.494 [0.478, 0.510] & 0.500 & 0.471 & 0.498 & 0.512 & 0.474 & 0.500 & 0.485 & 0.511 \\
+    Randomisation groups~\cite{conley2016detecting} & 0.445 [0.420, 0.471] & 0.519 & 0.430 & 0.522 & 0.535 & 0.460 & 0.385 & 0.228 & 0.484 \\
+    \bottomrule
+  \end{tabular*}
+  \caption{AUC on simulated markets, with each scheme held out of training (10 seeds, 95\% intervals in brackets, best in bold).
+  Published methods are our versions of the cited ideas. *Tuned on these markets; it scored 0.862 on a locked test set.}
+  \label{tab:auc}
+\end{table*}
+
+\section{The Auction Desk}
+\runin{Markets.} By default, 12 firms meet in 30 first-price tenders, all honest or with a cartel that follows one of eight schemes.
+
+\runin{Alarms.} Detectors see the bids, the firms' names and the buyer's estimate, but never the costs or the cartel roles. From the tenth tender on, each detector rescores the
+market and raises an alarm above a threshold set for 5\% false alarms on honest markets.
+
+\runin{Our four detectors.} \emph{Full-Signal Boosting} applies boosted trees to all signals, and \emph{Single-Null Boosting} omits those
+using our second shuffle (Section~\ref{sec:why}). \emph{Logistic Dependence} is a logistic regression, and in \emph{Bandit-Selected Boosting} a
+bandit chooses the signals.
+
+\runin{Adaptive agents.} The cartel agent uses UCB1~\cite{auer2002finite} to choose among 25 cover-bidding settings and is rewarded only if none of our detectors alarms. It
+learned to evade all four in 68.3\% of 60 new markets, against 13.3\% for the default cartel. Retraining the regulator on these markets cuts evasion
+from 67\% to 43\% over five runs, but the share of honest markets without alarms also falls, from 87\% to 68\%.
+
+\runin{What visitors do.} Visitors play a market, watch the alarms arrive, and then reveal who colluded.
+Menus let them compete with the cartel agent, be the regulator, open real tenders and replay the race.
+
+\section{Why the Architecture Detects Better}\label{sec:why}
+Of our 50 signals (Figure~\ref{fig:arch}), 21 are bid screens, 22 measure dependence between firms, 4 track change and 3 are sequential.
+
+\runin{What our detectors see.} Let $b_{ti}$ be the bid of firm $i$ in tender $t$. A screen $S$ looks only at the set of prices in a tender and ignores who
+placed each bid, so $S(b_{t\pi(1)},\dots,b_{t\pi(n)})=S(b_{t1},\dots,b_{tn})$ for any reassignment $\pi$ of the bids to the firms. We pair
+cartel markets with copies whose names are shuffled within each tender. If an original scores $s^{+}$ and a copy $s^{-}$, then
+\begin{equation}
+  \mathrm{AUC}=\Pr(s^{+}>s^{-})+\tfrac12\Pr(s^{+}=s^{-})
+\end{equation}
+is the chance that the original scores higher, with a tie counted as half. A screen-only detector gives both versions the same score, so wins and losses cancel
+and its AUC is exactly $0.5$. Our detectors also read who bids with whom. On 400 simulated cartel markets they score 0.56 to 0.61, while eight of the nine
+published methods stay at 0.50. The ninth, randomisation groups, does well here but falls below chance in Table~\ref{tab:auc}, so only our detectors beat chance on both tests.
+
+\runin{What dependence adds.} We first remove the price level,
+\begin{equation}
+  r_{ti}=\log(b_{ti}/e_t)-\mathrm{median}_j\log(b_{tj}/e_t),
+\end{equation}
+where $e_t$ is the public estimate. The size of the tender and any markup shared by all bidders cancel, so $r_{ti}$ says only how far firm $i$ bid above or below its rivals. If
+$i$ and $j$ met in $n_{ij}$ tenders and their residuals have correlation~$\rho_{ij}$, then
+\begin{equation}
+  z_{ij}=\sqrt{n_{ij}-3}\;\mathrm{artanh}(\rho_{ij})
+\end{equation}
+grows with both the strength of the link and the evidence for it. A correlation of 0.5 gives $z=1.6$ after 12 shared tenders and 2.7 after 28. Because a cartel
+links only a few firms, we average the three largest $z_{ij}$.
+
+Most dependence signals $x$ are compared with 30 market shuffles,
+\begin{equation}
+  \tilde{x}=(x-m)/(\sigma+10^{-3}),
+\end{equation}
+where $m$ and $\sigma$ are the mean and standard deviation of $x$ over the shuffles. One kind swaps names within a tender, which keeps the prices but breaks any link between firms. The
+other reorders each firm's residuals in time, so always cheap firms do not look collusive.
+
+\runin{What it is worth.} With the same boosted trees, screens alone reach a mean AUC of 0.806, dependence signals alone 0.826 (0.771 without the second shuffle), and all 50 signals 0.862.
+
+
+\runin{Real tenders.} The same kind of signal can also help on real tenders~\cite{rodriguez2022collusion}. Trained on tenders from two other countries, it raised the AUC in Italy from 0.635 to 0.779.
+
+\section{Conclusions and Future Work}
+The Auction Desk shows when a detector decides, why it matters who bids with whom, and how far an adapting cartel gets. The schemes are imposed, the cartel's
+reward is a proxy for profit, and real tenders showed a gain in one of three countries. The detectors presently detect collusion on a market level. We plan to introduce firm-level detection where the detector can single out the firms which are colluding. We also plan to modify our detectors to learn more accurately from strategies used by cartels to avoid detection.
+
+\clearpage % acknowledgments and references go on page 3
+\balance
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{References}
+
+\clearpage % page 4: setup requirements
+\nobalance
+\section*{Demonstration Setup Requirements}
+\begin{itemize}
+  \item \textbf{Space:} one standard table for a laptop and an external monitor, with standing room for three to five visitors.
+  \item \textbf{Power:} two sockets near the table, one for the laptop and one for the monitor.
+  \item \textbf{Display:} one external monitor with HDMI input, 24 inches or larger, so that visitors can follow the bids and the alarms together. We will bring the laptop and the adapters.
+  \item \textbf{Poster:} one poster board or stand beside the table, for a poster showing the architecture and the main results.
+  \item \textbf{Network:} no network required as the frontend and backend for this particular auction environment runs locally on the given system.
+\end{itemize}
+
+\end{document}

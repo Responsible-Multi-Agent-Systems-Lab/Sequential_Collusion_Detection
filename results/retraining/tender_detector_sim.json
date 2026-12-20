@@ -1,0 +1,17 @@
+{
+ "logistic": {
+  "validation": 0.506626617759091,
+  "validation_sparse": 0.5058311993780672,
+  "validation_italy": 0.5200927065527066,
+  "validation_japan": 0.4976021904018494,
+  "mean": 0.5075381785229286
+ },
+ "gbm": {
+  "validation": 0.6067473769658669,
+  "validation_sparse": 0.6490721975571718,
+  "validation_italy": 0.6683291168091168,
+  "validation_japan": 0.5650831616651284,
+  "mean": 0.6223079632493209
+ },
+ "chosen": "gbm"
+}

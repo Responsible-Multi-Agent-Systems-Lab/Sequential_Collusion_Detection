@@ -1,0 +1,115 @@
+.demo { position: fixed; inset: 0; background: #000; display: flex; align-items: center; justify-content: center; font-family: "Segoe UI", system-ui, sans-serif; overflow: hidden; }
+.demo .frame { position: relative; width: min(100vw, calc(100vh * 1000 / 620)); aspect-ratio: 1000 / 620; background: #4d6b8c; }
+.demo .city { position: absolute; inset: 0; width: 100%; height: 100%; }
+.demo .win { fill: rgba(255, 255, 255, 0.55); }
+.demo .win.dark { fill: rgba(40, 60, 90, 0.35); }
+.demo .glow { filter: drop-shadow(0 0 10px #ffd84d); }
+.demo .rotor { fill: rgba(255, 255, 255, 0.7); stroke: #2c3440; stroke-width: 1; animation: spin 0.18s linear infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes spin { 50% { transform: scaleX(0.4); } }
+.demo .beacon { stroke: #fff; stroke-width: 2; }
+.demo .beacon.ok { fill: #4fa66a; }
+.demo .beacon.off { fill: #8a93a0; }
+.demo .beacon.alarm { fill: #e0443a; animation: pulse 0.6s ease-in-out infinite alternate; }
+@keyframes pulse { to { opacity: 0.35; } }
+.demo .tlabel { font-size: 13px; font-weight: 700; fill: #fff; text-anchor: middle; paint-order: stroke; stroke: rgba(0, 0, 0, 0.55); stroke-width: 3px; }
+.demo .chip rect { fill: #1f2a37; stroke: #fff; stroke-width: 1.2; opacity: 0.93; }
+.demo .chip text { fill: #fff; font-size: 13px; font-weight: 700; }
+.demo .chip.win rect { fill: #b98a00; }
+.demo .chip.cartel rect { fill: #a12d2d; }
+.demo .wintag { font-size: 11px; fill: #ffe38a; letter-spacing: 1px; }
+.demo .hallchip rect { fill: rgba(20, 28, 40, 0.88); stroke: #e8d9a0; }
+.demo .hallchip text { fill: #fff; font-size: 12px; font-weight: 700; letter-spacing: 0.5px; }
+
+.demo .hud { position: absolute; top: 2.2%; right: 2%; width: 34%; color: #fff; background: rgba(15, 22, 32, 0.78); border-radius: 8px; padding: 8px 12px; font-size: clamp(11px, 1.35vw, 15px); }
+.demo .hudrow { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+.demo .hudrow b { flex: 1 0 100%; font-size: 1.1em; }
+.demo .tag { background: rgba(255, 255, 255, 0.16); padding: 1px 8px; border-radius: 10px; font-size: 0.85em; }
+.demo .tag.lens { background: #a12d2d; }
+.demo .tag.alarm { background: #d6453d; font-weight: 700; }
+.demo .bar { margin-top: 6px; height: 5px; background: rgba(255, 255, 255, 0.2); border-radius: 3px; overflow: hidden; }
+.demo .bar i { display: block; height: 100%; background: #6cc4ff; }
+
+.demo .bubble { position: absolute; top: 2.2%; left: 2%; width: 40%; display: flex; gap: 12px; align-items: flex-start; background: #fff; color: #1a2330; border-radius: 12px; padding: 12px 16px; box-shadow: 0 6px 22px rgba(0, 0, 0, 0.4); animation: pop 0.35s ease-out; font-size: clamp(12px, 1.6vw, 18px); line-height: 1.35; }
+.demo .bubble .avatar { flex: 0 0 auto; width: clamp(34px, 4.6vw, 52px); }
+.demo .bubble .who { font-size: 0.72em; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #6a7685; }
+.demo .bubble p { margin: 2px 0 0; }
+@keyframes pop { from { transform: translateY(-14px) scale(0.96); opacity: 0; } }
+
+.demo .reminder { position: absolute; left: 2%; bottom: 3%; width: 26%; color: #fff; background: rgba(15, 22, 32, 0.82); padding: 8px 12px; border-radius: 6px; font-size: clamp(10px, 1.15vw, 13px); }
+.demo .reminder ol { margin: 4px 0 0; padding-left: 18px; }
+.demo .oplog { position: absolute; right: 2%; bottom: 3%; width: 35%; color: #fff; background: rgba(15, 22, 32, 0.82); padding: 8px 12px; border-radius: 6px; font-size: clamp(10px, 1.15vw, 13px); }
+.demo .oplog p { margin: 3px 0; }
+.demo .oplog b { color: #ffe066; }
+.demo .oplog b.reg { color: #ff9a8f; }
+
+.demo .dots { position: absolute; bottom: 1%; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; }
+.demo .dots i { width: 10px; height: 10px; border-radius: 50%; background: rgba(255, 255, 255, 0.3); }
+.demo .dots i.past { background: rgba(255, 255, 255, 0.7); }
+.demo .dots i.on { background: #6cc4ff; box-shadow: 0 0 8px #6cc4ff; }
+.demo .paused { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(0, 0, 0, 0.75); color: #fff; padding: 10px 22px; border-radius: 8px; font-size: 20px; }
+.demo .loading { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: #fff; background: rgba(0, 0, 0, 0.6); padding: 8px 18px; border-radius: 6px; }
+
+.demo .statcard { position: absolute; top: 27%; left: 50%; transform: translateX(-50%); width: 62%; background: rgba(255, 255, 255, 0.96); color: #1a2330; border-radius: 14px; padding: 18px 26px 14px; box-shadow: 0 10px 34px rgba(0, 0, 0, 0.45); animation: pop 0.4s ease-out; }
+.demo .statcard h2 { margin: 0; font-size: clamp(16px, 2.4vw, 28px); }
+.demo .statcard .note { margin: 2px 0 10px; color: #5a6676; font-size: clamp(11px, 1.3vw, 15px); }
+.demo .srow { display: grid; grid-template-columns: 38% 1fr 12%; gap: 12px; align-items: center; margin: 8px 0; font-size: clamp(12px, 1.5vw, 17px); }
+.demo .track { height: 18px; background: #e3e8ee; border-radius: 9px; overflow: hidden; }
+.demo .track i { display: block; height: 100%; border-radius: 9px; transition: width 1.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.demo .track i.bad { background: #d6453d; }
+.demo .track i.good { background: #3f9b62; }
+.demo .track i.warn { background: #e0a21a; }
+.demo .track i.ink { background: #3d5a80; }
+.demo .val { font-weight: 700; text-align: right; }
+.demo .foot { margin: 10px 0 0; font-size: clamp(10px, 1.15vw, 13px); color: #5a6676; }
+
+.demo .title { position: absolute; inset: 0; background: rgba(10, 16, 26, 0.72); display: flex; align-items: center; justify-content: center; }
+.demo .titlecard { text-align: center; color: #fff; max-width: 68%; }
+.demo .kicker { letter-spacing: 3px; text-transform: uppercase; font-size: clamp(11px, 1.3vw, 15px); color: #9fc2e6; margin: 0; }
+.demo .titlecard h1 { margin: 6px 0; font-size: clamp(34px, 6vw, 72px); }
+.demo .sub { font-size: clamp(14px, 1.9vw, 22px); margin: 0 0 22px; color: #dbe6f2; }
+.demo .start { font-size: clamp(16px, 2.2vw, 26px); padding: 14px 42px; border-radius: 40px; border: 0; background: #ffcf33; color: #1a2330; font-weight: 800; cursor: pointer; box-shadow: 0 6px 22px rgba(0, 0, 0, 0.45); }
+.demo .start:disabled { opacity: 0.6; cursor: default; }
+.demo .hint { margin-top: 18px; font-size: clamp(10px, 1.1vw, 13px); color: #9fb0c4; }
+.demo .err { color: #ffb4ab; }
+
+/* auction hall */
+.demo .boardsmall { font-size: 12px; fill: #9fc2e6; letter-spacing: 2px; font-weight: 700; }
+.demo .boardbig { font-size: 20px; fill: #ffe38a; font-weight: 800; letter-spacing: 1px; }
+.demo .boxlabel { font-size: 12px; font-weight: 800; fill: #3b2411; letter-spacing: 1.5px; }
+.demo .boxcount { font-size: 13px; font-weight: 800; fill: #fff7d6; }
+.demo .seatlabel { font-weight: 700; fill: #fff; }
+.demo .paddletext { font-weight: 800; }
+.demo .nobid { font-size: 11px; fill: #cdd6e2; }
+.demo .thread { stroke: #ff5b5b; stroke-width: 3; stroke-dasharray: 8 6; animation: dash 0.9s linear infinite; filter: drop-shadow(0 0 4px #ff5b5b); }
+@keyframes dash { to { stroke-dashoffset: -28; } }
+.demo .threadlabel { font-size: 13px; fill: #ffb0b0; font-weight: 700; letter-spacing: 1px; }
+.demo .sold text { font-size: 22px; font-weight: 900; fill: #e0443a; letter-spacing: 2px; }
+.demo .sold { animation: stamp 0.3s ease-out; transform-box: fill-box; }
+@keyframes stamp { from { opacity: 0; } }
+.demo .galtitle { font-size: 12px; fill: #8fb4dc; font-weight: 800; letter-spacing: 2px; }
+.demo .detname { font-size: 11.5px; font-weight: 800; fill: #fff; }
+.demo .detval { font-size: 12px; fill: #b9c6d8; }
+.demo .lamp { stroke: #fff; stroke-width: 2; }
+.demo .lamp.ok { fill: #4fa66a; }
+.demo .lamp.off { fill: #6b7686; }
+.demo .lamp.alarm { fill: #e0443a; animation: pulse 0.6s ease-in-out infinite alternate; }
+.demo .siren { fill: #d6453d; animation: pulse 0.7s ease-in-out infinite alternate; }
+.demo .sirentext { font-size: 14px; font-weight: 800; fill: #fff; letter-spacing: 1.5px; }
+.demo .city.empty .gallery { display: none; }
+.demo .dim { position: absolute; inset: 0; background: rgba(8, 12, 20, 0.6); }
+.demo .axis { font-size: 10px; fill: #9fb0c4; }
+.demo .galtitle.small { font-size: 10px; letter-spacing: 1px; }
+.demo .check { display: grid; grid-template-columns: 30px 1fr auto; gap: 10px; align-items: center; margin: 9px 0; font-size: clamp(12px, 1.5vw, 17px); }
+.demo .mark { width: 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: #fff; font-weight: 800; }
+.demo .mark.yes { background: #3f9b62; }
+.demo .mark.part { background: #e0a21a; }
+.demo .cval { font-weight: 700; color: #3d5a80; }
+.demo .city.empty { filter: blur(4px); }
+.demo .frame.hascard .oplog, .demo .frame.hascard .reminder { display: none; }
+.demo .legend { font-size: 8.5px; fill: #cdd6e2; font-weight: 700; letter-spacing: 0.5px; }
+.demo .stripname { font-size: 8px; fill: #fff; font-family: Consolas, monospace; }
+.demo .stripsum { font-size: 9.5px; fill: #ffe9a0; font-family: Consolas, monospace; }
+.demo .statcard.compact { top: 22%; padding: 12px 24px 10px; }
+.demo .statcard.compact .srow { margin: 4px 0; font-size: clamp(11px, 1.3vw, 15px); }
+.demo .statcard.compact .track { height: 13px; }
+.demo .statcard.compact h2 { font-size: clamp(15px, 2vw, 24px); }

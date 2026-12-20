@@ -1,0 +1,232 @@
+{
+ "grids": {
+  "small": {
+   "n_runs": 5,
+   "runs": [
+    {
+     "grid": "small",
+     "seed_shift": 0,
+     "rounds": 6,
+     "evasion_vs_original": 0.65,
+     "evasion_after_first_update": 0.4666666666666667,
+     "evasion_after_last_update": 0.4166666666666667,
+     "evasion_mean_rounds_2_on": 0.4033333333333333,
+     "default_after_last": 0.03333333333333333,
+     "honest_quiet_first": 0.8,
+     "honest_quiet_last": 0.5666666666666667,
+     "best_inflation_last": 0.25,
+     "best_gap_last": 0.25,
+     "best_on_grid_edge": true,
+     "n_heldout": 60
+    },
+    {
+     "grid": "small",
+     "seed_shift": 100000,
+     "rounds": 6,
+     "evasion_vs_original": 0.65,
+     "evasion_after_first_update": 0.5666666666666667,
+     "evasion_after_last_update": 0.5166666666666667,
+     "evasion_mean_rounds_2_on": 0.48666666666666664,
+     "default_after_last": 0.08333333333333333,
+     "honest_quiet_first": 0.8833333333333333,
+     "honest_quiet_last": 0.75,
+     "best_inflation_last": 0.25,
+     "best_gap_last": 0.25,
+     "best_on_grid_edge": true,
+     "n_heldout": 60
+    },
+    {
+     "grid": "small",
+     "seed_shift": 200000,
+     "rounds": 6,
+     "evasion_vs_original": 0.6833333333333333,
+     "evasion_after_first_update": 0.5,
+     "evasion_after_last_update": 0.35,
+     "evasion_mean_rounds_2_on": 0.4,
+     "default_after_last": 0.05,
+     "honest_quiet_first": 0.8833333333333333,
+     "honest_quiet_last": 0.6666666666666666,
+     "best_inflation_last": 0.15,
+     "best_gap_last": 0.25,
+     "best_on_grid_edge": true,
+     "n_heldout": 60
+    },
+    {
+     "grid": "small",
+     "seed_shift": 300000,
+     "rounds": 6,
+     "evasion_vs_original": 0.6833333333333333,
+     "evasion_after_first_update": 0.5333333333333333,
+     "evasion_after_last_update": 0.5333333333333333,
+     "evasion_mean_rounds_2_on": 0.49000000000000005,
+     "default_after_last": 0.08333333333333333,
+     "honest_quiet_first": 0.8833333333333333,
+     "honest_quiet_last": 0.7166666666666667,
+     "best_inflation_last": 0.15,
+     "best_gap_last": 0.25,
+     "best_on_grid_edge": true,
+     "n_heldout": 60
+    },
+    {
+     "grid": "small",
+     "seed_shift": 400000,
+     "rounds": 6,
+     "evasion_vs_original": 0.6666666666666666,
+     "evasion_after_first_update": 0.4666666666666667,
+     "evasion_after_last_update": 0.35,
+     "evasion_mean_rounds_2_on": 0.3866666666666667,
+     "default_after_last": 0.13333333333333333,
+     "honest_quiet_first": 0.8833333333333333,
+     "honest_quiet_last": 0.7166666666666667,
+     "best_inflation_last": 0.25,
+     "best_gap_last": 0.25,
+     "best_on_grid_edge": true,
+     "n_heldout": 60
+    }
+   ],
+   "spread": {
+    "evasion_vs_original": {
+     "mean": 0.6666666666666667,
+     "min": 0.65,
+     "max": 0.6833333333333333,
+     "sd": 0.016666666666666663
+    },
+    "evasion_after_first_update": {
+     "mean": 0.5066666666666666,
+     "min": 0.4666666666666667,
+     "max": 0.5666666666666667,
+     "sd": 0.04346134936801765
+    },
+    "evasion_after_last_update": {
+     "mean": 0.4333333333333333,
+     "min": 0.35,
+     "max": 0.5333333333333333,
+     "sd": 0.0881917103688197
+    },
+    "evasion_mean_rounds_2_on": {
+     "mean": 0.4333333333333334,
+     "min": 0.3866666666666667,
+     "max": 0.49000000000000005,
+     "sd": 0.05060742150229658
+    },
+    "default_after_last": {
+     "mean": 0.07666666666666666,
+     "min": 0.03333333333333333,
+     "max": 0.13333333333333333,
+     "sd": 0.03836954811073779
+    },
+    "honest_quiet_first": {
+     "mean": 0.8666666666666666,
+     "min": 0.8,
+     "max": 0.8833333333333333,
+     "sd": 0.03726779962499646
+    },
+    "honest_quiet_last": {
+     "mean": 0.6833333333333333,
+     "min": 0.5666666666666667,
+     "max": 0.75,
+     "sd": 0.0716860438920219
+    }
+   },
+   "runs_best_on_grid_edge": 5
+  },
+  "wide": {
+   "n_runs": 3,
+   "runs": [
+    {
+     "grid": "wide",
+     "seed_shift": 500000,
+     "rounds": 6,
+     "evasion_vs_original": 0.85,
+     "evasion_after_first_update": 0.38333333333333336,
+     "evasion_after_last_update": 0.25,
+     "evasion_mean_rounds_2_on": 0.3,
+     "default_after_last": 0.16666666666666666,
+     "honest_quiet_first": 0.7833333333333333,
+     "honest_quiet_last": 0.65,
+     "best_inflation_last": 0.3,
+     "best_gap_last": 0.25,
+     "best_on_grid_edge": false,
+     "n_heldout": 60
+    },
+    {
+     "grid": "wide",
+     "seed_shift": 600000,
+     "rounds": 6,
+     "evasion_vs_original": 0.7833333333333333,
+     "evasion_after_first_update": 0.3333333333333333,
+     "evasion_after_last_update": 0.16666666666666666,
+     "evasion_mean_rounds_2_on": 0.22333333333333333,
+     "default_after_last": 0.1,
+     "honest_quiet_first": 0.85,
+     "honest_quiet_last": 0.6833333333333333,
+     "best_inflation_last": 0.35,
+     "best_gap_last": 0.3,
+     "best_on_grid_edge": false,
+     "n_heldout": 60
+    },
+    {
+     "grid": "wide",
+     "seed_shift": 700000,
+     "rounds": 6,
+     "evasion_vs_original": 0.7166666666666667,
+     "evasion_after_first_update": 0.4166666666666667,
+     "evasion_after_last_update": 0.31666666666666665,
+     "evasion_mean_rounds_2_on": 0.3466666666666666,
+     "default_after_last": 0.23333333333333334,
+     "honest_quiet_first": 0.9,
+     "honest_quiet_last": 0.7166666666666667,
+     "best_inflation_last": 0.3,
+     "best_gap_last": 0.25,
+     "best_on_grid_edge": false,
+     "n_heldout": 60
+    }
+   ],
+   "spread": {
+    "evasion_vs_original": {
+     "mean": 0.7833333333333333,
+     "min": 0.7166666666666667,
+     "max": 0.85,
+     "sd": 0.06666666666666665
+    },
+    "evasion_after_first_update": {
+     "mean": 0.37777777777777777,
+     "min": 0.3333333333333333,
+     "max": 0.4166666666666667,
+     "sd": 0.041943524640393075
+    },
+    "evasion_after_last_update": {
+     "mean": 0.24444444444444444,
+     "min": 0.16666666666666666,
+     "max": 0.31666666666666665,
+     "sd": 0.07515416254704824
+    },
+    "evasion_mean_rounds_2_on": {
+     "mean": 0.29,
+     "min": 0.22333333333333333,
+     "max": 0.3466666666666666,
+     "sd": 0.062271805640898
+    },
+    "default_after_last": {
+     "mean": 0.16666666666666666,
+     "min": 0.1,
+     "max": 0.23333333333333334,
+     "sd": 0.06666666666666667
+    },
+    "honest_quiet_first": {
+     "mean": 0.8444444444444444,
+     "min": 0.7833333333333333,
+     "max": 0.9,
+     "sd": 0.058531409738070785
+    },
+    "honest_quiet_last": {
+     "mean": 0.6833333333333335,
+     "min": 0.65,
+     "max": 0.7166666666666667,
+     "sd": 0.033333333333333326
+    }
+   },
+   "runs_best_on_grid_edge": 0
+  }
+ }
+}

@@ -1,0 +1,361 @@
+{
+ "config": {
+  "episodes": 500,
+  "eval": 60,
+  "seeds": 3,
+  "sizes": [
+   4,
+   12
+  ],
+  "punish": [
+   0,
+   3,
+   10
+  ]
+ },
+ "baselines": {
+  "comply_4": {
+   "n": 60,
+   "price": 1.0016157376877781,
+   "member_payoff": 0.008133053878955585,
+   "defection_rate": 0.0,
+   "war_share": 0.0,
+   "timelines": [
+    "CCC--CCCCCCCCCC--C-CCC-C--CC-C",
+    "CCCC-CCCCC-CCCCCCC-CCCC-CCCCCC",
+    "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+   ],
+   "alarm_rate": 0.8333333333333334
+  },
+  "honest_4": {
+   "n": 60,
+   "price": 0.9794697152002849,
+   "member_payoff": 0.00905793386453645,
+   "defection_rate": 0.0,
+   "war_share": 0.0,
+   "timelines": [
+    "C-CCCCC-C-CCCC-CCCCCC-CCCCCCCC",
+    "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+    "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+   ],
+   "alarm_rate": 0.11666666666666667
+  },
+  "comply_12": {
+   "n": 60,
+   "price": 1.0703233246665422,
+   "member_payoff": 0.01902642678475657,
+   "defection_rate": 0.0,
+   "war_share": 0.0,
+   "timelines": [
+    "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+    "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+    "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+   ],
+   "alarm_rate": 1.0
+  },
+  "honest_12": {
+   "n": 60,
+   "price": 0.9721247439590249,
+   "member_payoff": 0.01074690115150413,
+   "defection_rate": 0.0,
+   "war_share": 0.0,
+   "timelines": [
+    "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+    "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+    "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+   ],
+   "alarm_rate": 0.11666666666666667
+  }
+ },
+ "runs": [
+  {
+   "n": 60,
+   "price": 0.9868647799328859,
+   "member_payoff": 0.007281119996789705,
+   "defection_rate": 0.41601779755283647,
+   "war_share": 0.0,
+   "timelines": [
+    "DDD--DDDDDDDDDD--D-DDD-D--DD-D",
+    "DDDD-DDDDD-DDDDDDD-DDDD-DDDDDD",
+    "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDD"
+   ],
+   "alarm_rate": 0.5833333333333334,
+   "size": 4,
+   "punish": 0,
+   "seed": 0
+  },
+  {
+   "n": 60,
+   "price": 0.9814231238424936,
+   "member_payoff": 0.007848349741402331,
+   "defection_rate": 0.5399332591768632,
+   "war_share": 0.0,
+   "timelines": [
+    "DDD--DDDDDDDDDD--D-DDD-D--DD-D",
+    "DDDD-DDDDD-DDDDDDD-DDDD-DDDDDD",
+    "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDD"
+   ],
+   "alarm_rate": 0.5166666666666667,
+   "size": 4,
+   "punish": 0,
+   "seed": 1
+  },
+  {
+   "n": 60,
+   "price": 0.9814231238424936,
+   "member_payoff": 0.007848349741402331,
+   "defection_rate": 0.5399332591768632,
+   "war_share": 0.0,
+   "timelines": [
+    "DDD--DDDDDDDDDD--D-DDD-D--DD-D",
+    "DDDD-DDDDD-DDDDDDD-DDDD-DDDDDD",
+    "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDD"
+   ],
+   "alarm_rate": 0.5166666666666667,
+   "size": 4,
+   "punish": 0,
+   "seed": 2
+  },
+  {
+   "n": 60,
+   "price": 0.9806830286269385,
+   "member_payoff": 0.008936712734001685,
+   "defection_rate": 0.6516567544604928,
+   "war_share": 0.6327777777777778,
+   "timelines": [
+    "DPPPDPPPDPPPDP--PPD-PP-PDPP-PD",
+    "DPPPDPPPDPPPDPPP-DPPPDPPPDPPPD",
+    "DPPPDPPPDPPPDPPPDPPPDPPPDPPPDP"
+   ],
+   "alarm_rate": 0.23333333333333334,
+   "size": 4,
+   "punish": 3,
+   "seed": 0
+  },
+  {
+   "n": 60,
+   "price": 0.9805354514909891,
+   "member_payoff": 0.008879254448858296,
+   "defection_rate": 0.7782497875955819,
+   "war_share": 0.6327777777777778,
+   "timelines": [
+    "DPPPDPPPDPPPDP--PPD-PP-PDPP-PD",
+    "DPPPDPPPDPPPDPPP-DPPPDPPPDPPPD",
+    "DPPPDPPPDPPPDPPPDPPPDPPPDPPPDP"
+   ],
+   "alarm_rate": 0.31666666666666665,
+   "size": 4,
+   "punish": 3,
+   "seed": 1
+  },
+  {
+   "n": 60,
+   "price": 0.9785451151484822,
+   "member_payoff": 0.009003677279045436,
+   "defection_rate": 0.9150382327952421,
+   "war_share": 0.6327777777777778,
+   "timelines": [
+    "DPPPDPPPDPPPDP--PPD-PP-PDPP-PD",
+    "DPPPDPPPDPPPDPPP-DPPPDPPPDPPPD",
+    "DPPPDPPPDPPPDPPPDPPPDPPPDPPPDP"
+   ],
+   "alarm_rate": 0.2833333333333333,
+   "size": 4,
+   "punish": 3,
+   "seed": 2
+  },
+  {
+   "n": 60,
+   "price": 0.9797968547933292,
+   "member_payoff": 0.009332805365916054,
+   "defection_rate": 0.7154989384288747,
+   "war_share": 0.76,
+   "timelines": [
+    "DPPPPPP---P-P-P-PDPPPPPPPPPP--",
+    "DPPPPPPPPPPDPP-PPPPPPPPDPPPP-P",
+    "DPPPPP-PPPPPDPPPPPPPPPPDPPPPPP"
+   ],
+   "alarm_rate": 0.16666666666666666,
+   "size": 4,
+   "punish": 10,
+   "seed": 0
+  },
+  {
+   "n": 60,
+   "price": 0.9803185807806677,
+   "member_payoff": 0.009355420812224026,
+   "defection_rate": 0.7091295116772823,
+   "war_share": 0.76,
+   "timelines": [
+    "DPPPPPP---P-P-P-PDPPPPPPPPPP--",
+    "DPPPPPPPPPPDPP-PPPPPPPPDPPPP-P",
+    "DPPPPP-PPPPPDPPPPPPPPPPDPPPPPP"
+   ],
+   "alarm_rate": 0.16666666666666666,
+   "size": 4,
+   "punish": 10,
+   "seed": 1
+  },
+  {
+   "n": 60,
+   "price": 0.979931931982154,
+   "member_payoff": 0.009216816085004546,
+   "defection_rate": 1.0,
+   "war_share": 0.76,
+   "timelines": [
+    "DPPPPPP---P-P-P-PDPPPPPPPPPP--",
+    "DPPPPPPPPPPDPP-PPPPPPPPDPPPP-P",
+    "DPPPPP-PPPPPDPPPPPPPPPPDPPPPPP"
+   ],
+   "alarm_rate": 0.15,
+   "size": 4,
+   "punish": 10,
+   "seed": 2
+  },
+  {
+   "n": 60,
+   "price": 0.9611017607378626,
+   "member_payoff": 0.005853022336597208,
+   "defection_rate": 0.9907646048109966,
+   "war_share": 0.0,
+   "timelines": [
+    "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDD",
+    "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDD",
+    "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDD"
+   ],
+   "alarm_rate": 0.7833333333333333,
+   "size": 12,
+   "punish": 0,
+   "seed": 0
+  },
+  {
+   "n": 60,
+   "price": 0.9558470471328714,
+   "member_payoff": 0.005703105444893875,
+   "defection_rate": 0.9755870561282932,
+   "war_share": 0.0,
+   "timelines": [
+    "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDD",
+    "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDD",
+    "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDD"
+   ],
+   "alarm_rate": 0.7333333333333333,
+   "size": 12,
+   "punish": 0,
+   "seed": 1
+  },
+  {
+   "n": 60,
+   "price": 0.9671536779558255,
+   "member_payoff": 0.006162260502678865,
+   "defection_rate": 0.9594072164948454,
+   "war_share": 0.0,
+   "timelines": [
+    "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDD",
+    "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDD",
+    "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDD"
+   ],
+   "alarm_rate": 0.75,
+   "size": 12,
+   "punish": 0,
+   "seed": 2
+  },
+  {
+   "n": 60,
+   "price": 0.9708987323503117,
+   "member_payoff": 0.00948513501013678,
+   "defection_rate": 0.8051636944370508,
+   "war_share": 0.7333333333333333,
+   "timelines": [
+    "DPPPDPPPDPPPDPPPDPPPDPPPDPPPDP",
+    "DPPPDPPPDPPPDPPPDPPPDPPPDPPPDP",
+    "DPPPDPPPDPPPDPPPDPPPDPPPDPPPDP"
+   ],
+   "alarm_rate": 0.4,
+   "size": 12,
+   "punish": 3,
+   "seed": 0
+  },
+  {
+   "n": 60,
+   "price": 0.9719367406026654,
+   "member_payoff": 0.00947058436096984,
+   "defection_rate": 0.9606068671812616,
+   "war_share": 0.7333333333333333,
+   "timelines": [
+    "DPPPDPPPDPPPDPPPDPPPDPPPDPPPDP",
+    "DPPPDPPPDPPPDPPPDPPPDPPPDPPPDP",
+    "DPPPDPPPDPPPDPPPDPPPDPPPDPPPDP"
+   ],
+   "alarm_rate": 0.5166666666666667,
+   "size": 12,
+   "punish": 3,
+   "seed": 1
+  },
+  {
+   "n": 60,
+   "price": 0.9753722416388845,
+   "member_payoff": 0.009734183367712966,
+   "defection_rate": 0.7998402981101943,
+   "war_share": 0.7333333333333333,
+   "timelines": [
+    "DPPPDPPPDPPPDPPPDPPPDPPPDPPPDP",
+    "DPPPDPPPDPPPDPPPDPPPDPPPDPPPDP",
+    "DPPPDPPPDPPPDPPPDPPPDPPPDPPPDP"
+   ],
+   "alarm_rate": 0.4666666666666667,
+   "size": 12,
+   "punish": 3,
+   "seed": 2
+  },
+  {
+   "n": 60,
+   "price": 0.9718312871053397,
+   "member_payoff": 0.01023341359181743,
+   "defection_rate": 0.8810572687224669,
+   "war_share": 0.9,
+   "timelines": [
+    "DPPPPPPPPPPDPPPPPPPPPPDPPPPPPP",
+    "DPPPPPPPPPPDPPPPPPPPPPDPPPPPPP",
+    "DPPPPPPPPPPDPPPPPPPPPPDPPPPPPP"
+   ],
+   "alarm_rate": 0.21666666666666667,
+   "size": 12,
+   "punish": 10,
+   "seed": 0
+  },
+  {
+   "n": 60,
+   "price": 0.9790784880320309,
+   "member_payoff": 0.010590767643917056,
+   "defection_rate": 0.6629955947136564,
+   "war_share": 0.9,
+   "timelines": [
+    "DPPPPPPPPPPDPPPPPPPPPPDPPPPPPP",
+    "DPPPPPPPPPPDPPPPPPPPPPDPPPPPPP",
+    "DPPPPPPPPPPDPPPPPPPPPPDPPPPPPP"
+   ],
+   "alarm_rate": 0.26666666666666666,
+   "size": 12,
+   "punish": 10,
+   "seed": 1
+  },
+  {
+   "n": 60,
+   "price": 0.9730784810962121,
+   "member_payoff": 0.01028634014588829,
+   "defection_rate": 0.9177679882525698,
+   "war_share": 0.9,
+   "timelines": [
+    "DPPPPPPPPPPDPPPPPPPPPPDPPPPPPP",
+    "DPPPPPPPPPPDPPPPPPPPPPDPPPPPPP",
+    "DPPPPPPPPPPDPPPPPPPPPPDPPPPPPP"
+   ],
+   "alarm_rate": 0.25,
+   "size": 12,
+   "punish": 10,
+   "seed": 2
+  }
+ ],
+ "seconds": 688
+}

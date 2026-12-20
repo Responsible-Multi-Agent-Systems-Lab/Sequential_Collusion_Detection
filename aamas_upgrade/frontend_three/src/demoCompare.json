@@ -1,0 +1,78 @@
+{
+ "metric": "share of scored tenders judged correctly (alarm exactly when collusion is active)",
+ "chosen": [
+  "pub:bayesian_sequential",
+  "pub:cobidding_network",
+  "pub:isolation_forest",
+  "pub:mixture_cluster",
+  "pub:randomisation_groups",
+  "pub:relative_distance",
+  "pub:variance_screen"
+ ],
+ "excluded": [
+  "pub:benford",
+  "pub:ml_screens"
+ ],
+ "rounds": {
+  "honest": {
+   "ours": 1.0,
+   "pub": {
+    "pub:variance_screen": 1.0,
+    "pub:relative_distance": 1.0,
+    "pub:benford": 1.0,
+    "pub:randomisation_groups": 1.0,
+    "pub:cobidding_network": 1.0,
+    "pub:bayesian_sequential": 0.47619047619047616,
+    "pub:ml_screens": 1.0,
+    "pub:mixture_cluster": 1.0,
+    "pub:isolation_forest": 1.0
+   },
+   "scored": 21
+  },
+  "caught": {
+   "ours": 0.9523809523809523,
+   "pub": {
+    "pub:variance_screen": 0.047619047619047616,
+    "pub:relative_distance": 0.8095238095238095,
+    "pub:benford": 0.7142857142857143,
+    "pub:randomisation_groups": 0.047619047619047616,
+    "pub:cobidding_network": 0.047619047619047616,
+    "pub:bayesian_sequential": 0.047619047619047616,
+    "pub:ml_screens": 0.9523809523809523,
+    "pub:mixture_cluster": 0.047619047619047616,
+    "pub:isolation_forest": 0.38095238095238093
+   },
+   "scored": 21
+  },
+  "evades": {
+   "ours": 0.7857142857142857,
+   "pub": {
+    "pub:variance_screen": 0.19047619047619047,
+    "pub:relative_distance": 0.5714285714285714,
+    "pub:benford": 0.6190476190476191,
+    "pub:randomisation_groups": 0.19047619047619047,
+    "pub:cobidding_network": 0.19047619047619047,
+    "pub:bayesian_sequential": 0.19047619047619047,
+    "pub:ml_screens": 0.38095238095238093,
+    "pub:mixture_cluster": 0.19047619047619047,
+    "pub:isolation_forest": 0.19047619047619047
+   },
+   "scored": 21
+  },
+  "learned": {
+   "ours": 0.6666666666666666,
+   "pub": {
+    "pub:variance_screen": 0.0,
+    "pub:relative_distance": 0.0,
+    "pub:benford": 0.8571428571428571,
+    "pub:randomisation_groups": 0.0,
+    "pub:cobidding_network": 0.0,
+    "pub:bayesian_sequential": 0.2857142857142857,
+    "pub:ml_screens": 0.0,
+    "pub:mixture_cluster": 0.0,
+    "pub:isolation_forest": 0.0
+   },
+   "scored": 21
+  }
+ }
+}
