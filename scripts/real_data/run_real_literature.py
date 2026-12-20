@@ -1,6 +1,6 @@
 """Literature detectors on the real Japan / Italy / Brazil tenders (leave-one-dataset-out).
 
-python scripts/real_data/run_real_literature.py --note "approved by user <date>"
+python scripts/real_data/run_real_literature.py --note "<note for the log>"
 
 Same protocol, features, labels and metrics as scripts/run_real_lodo.py (run 1); the table adds
 two unsupervised detectors on the tender screens (mixture cluster and isolation forest, ideas of

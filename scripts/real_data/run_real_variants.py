@@ -1,6 +1,6 @@
 """Variants of our detectors on the real windows.
 
-python scripts/real_data/run_real_variants.py --note "approved by user <date>"
+python scripts/real_data/run_real_variants.py --note "<note for the log>"
 
 Reuses the cached window features of scripts/real_data/run_real_market_scoring.py. VA maps every real feature,
 within its dataset, onto the simulated tuning distribution by rank (label-free); VB fuses the

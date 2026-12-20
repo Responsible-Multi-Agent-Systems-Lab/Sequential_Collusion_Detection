@@ -1,6 +1,6 @@
 """Score the simulator-trained detectors on the real Japan / Italy / Brazil tenders.
 
-python scripts/real_data/run_real_market_scoring.py --note "approved by user <date>"
+python scripts/real_data/run_real_market_scoring.py --note "<note for the log>"
 
 Design: every detector is fitted on the simulated tuning split
 (seed 0, fold ``all``) and its 5 % false-alarm threshold set on the simulated calib split. For each

@@ -1,10 +1,10 @@
 # Claims table
 
-Numbers are from LOCKED run 1 (`results/locked/locked_1_full_gbm.json`, design full_signal_boosting, hash
-6cc622540eac3929, seeds 0-9, two-level bootstrap 95 % CI, 1000 resamples) unless marked
-"validation" or tied to a named run (claims 18 and 19 come from the literature comparison). Synthetic data except where the
-claim names the real tenders. Which of these become paper claims is the user's decision
-(none chosen yet).
+Each row is a result with its status and the evidence behind it; the numbers in the paper come from these rows. Numbers are from
+LOCKED run 1 (`results/locked/locked_1_full_gbm.json`, design full_signal_boosting, hash 6cc622540eac3929, seeds 0-9, two-level
+bootstrap 95 % CI, 1000 resamples) unless a row says "validation" or names another run (claims 18 and 19 come from the literature
+comparison). Results are on simulated markets unless a row names real tenders. Rows marked NOT supported are results that did not
+hold and are kept for the record.
 
 | # | Candidate claim | Status | Evidence |
 |---|---|---|---|

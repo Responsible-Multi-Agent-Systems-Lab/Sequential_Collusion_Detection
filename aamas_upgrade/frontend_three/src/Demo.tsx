@@ -289,7 +289,7 @@ export default function Demo() {
       const sc = (n: number, tips: string[]) => patch({ sceneNo: n, tips });
       if (quick) {
         // ?quick=1: the same stories as the full demo, paced to a clock. Honest market 30 s and a 10 s result slide, so the
-        // presenter can explain; then about 90 s for the cartel stories (the first gets the most time) and a closing result.
+        // presenter can explain; then about 90 s: the caught cartel (24 s plus an 8 s result slide), two shorter stories and a closing result.
         patch({ scenes: 5 });
         sc(1, ["Sealed envelopes go into the box; each paddle shows a bid as a share of the estimate.", "The dials in the gallery are our four detectors; a red lamp is an alarm.", "Gold paddle: the winner, when the gavel falls."]);
         await playStory(story("honest"), id, 0, {
@@ -304,12 +304,16 @@ export default function Demo() {
         }
         sc(2, ["Red desks joined by a thread are the hidden cartel, shown by the regulator's lens.", "The cartel agrees who wins; the rest bid just above.", "Watch the dials swing into the red from tender 10."]);
         await playStory(story("caught"), id, 0, {
-          budgetMs: 32000,
-          outroMs: 2500,
+          budgetMs: 24000,
+          outroMs: 1500,
           lensAt: 2,
           intro: "Now a cartel. Five of these twelve firms agreed in secret who should win and the rest bid just above it: cover bidding.",
           outro: "Caught: all four of our detectors alarm, the first at tender 10.",
         });
+        {
+          const c = compareCard("caught", "This cartel against published methods");
+          await showCard(c.card, [{ who: "Regulator", text: `On this cartel our four detectors average ${Math.round(c.ours * 100)}% of tenders correct; the best published method shown manages ${Math.round(c.best * 100)}%.`, hold: 8000 }], id, []);
+        }
         sc(3, ["A smaller cartel with tiny inflation and tiny cover gaps.", "Quiet cartels are harder to see.", "Alarms may still come, later."]);
         await playStory(story("evades"), id, 0, {
           budgetMs: 16000,

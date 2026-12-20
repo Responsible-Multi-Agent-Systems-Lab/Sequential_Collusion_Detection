@@ -1,6 +1,6 @@
 """Run the frozen tender-level leave-one-dataset-out evaluation on the real data, ONCE.
 
-python scripts/real_data/run_real_lodo.py --note "approved by user on <date>"
+python scripts/real_data/run_real_lodo.py --note "<note for the log>"
 
 The design hash covers bidrig/realeval.py, bidrig/realdata.py, bidrig/metrics.py, every file
 under bidrig/features/ and the GBM parameters. A second run with the same hash is refused.
