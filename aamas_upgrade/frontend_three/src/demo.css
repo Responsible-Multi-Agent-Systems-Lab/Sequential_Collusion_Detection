@@ -113,3 +113,13 @@
 .demo .statcard.compact .srow { margin: 4px 0; font-size: clamp(11px, 1.3vw, 15px); }
 .demo .statcard.compact .track { height: 13px; }
 .demo .statcard.compact h2 { font-size: clamp(15px, 2vw, 24px); }
+.demo .shade { fill: rgba(5, 9, 16, 0.5); }
+.demo .ring { fill: none; stroke: #ffe38a; stroke-width: 3; stroke-dasharray: 9 5; animation: dash 0.9s linear infinite; }
+.demo .spottag { font-size: 12.5px; font-weight: 800; fill: #1a2330; }
+.demo .cursor { transition: transform 0.9s cubic-bezier(0.3, 0.7, 0.2, 1); }
+.demo .runs { width: 100%; border-collapse: collapse; font-size: clamp(11px, 1.35vw, 16px); }
+.demo .runs th { text-align: left; border-bottom: 2px solid #3d5a80; padding: 4px 6px; }
+.demo .runs td { padding: 3px 6px; border-bottom: 1px solid #e3e8ee; }
+.demo .runs th + th, .demo .runs td + td { text-align: right; }
+.demo .runs tr.ours td { font-weight: 800; background: #e3f3e9; color: #1f6b3d; }
+.demo .runs, .demo .runs th, .demo .runs td { font-family: inherit; }

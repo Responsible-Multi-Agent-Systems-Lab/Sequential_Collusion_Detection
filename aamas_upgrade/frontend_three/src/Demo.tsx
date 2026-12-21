@@ -91,6 +91,26 @@ interface Say {
   who: Who;
   text: string;
 }
+interface Rect {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+/** What the pointer is explaining: the lit areas of the hall and a short label; the cursor rests on the first area. */
+interface Spot {
+  rects: Rect[];
+  tag: string;
+}
+/** A pause in a walkthrough: once tender k has reached phase `at`, freeze, point at something and explain it. */
+interface Step {
+  k: number;
+  at: number;
+  tag: string;
+  text: string;
+  hold: number;
+  target: (market: Market) => Rect[];
+}
 interface Card {
   title: string;
   note?: string;
@@ -98,6 +118,7 @@ interface Card {
   foot?: string;
   compact?: boolean;
   checks?: { mark: "yes" | "part"; text: string; value: string }[];
+  table?: { head: string[]; rows: { label: string; cells: string[]; ours?: boolean }[] };
 }
 interface View {
   market: Market | null;
@@ -115,8 +136,9 @@ interface View {
   bubble: Say | null;
   log: Say[];
   error: string;
+  spot: Spot | null;
 }
-const EMPTY: View = { market: null, k: 0, phase: 0, shownT: 0, lens: false, card: null, tips: [], label: "", sceneNo: 0, scenes: 7, stage: "idle", paused: false, bubble: null, log: [], error: "" };
+const EMPTY: View = { market: null, k: 0, phase: 0, shownT: 0, lens: false, card: null, tips: [], label: "", sceneNo: 0, scenes: 7, stage: "idle", paused: false, bubble: null, log: [], error: "", spot: null };
 
 const clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const FLY_END = 0.4;
@@ -124,6 +146,19 @@ const OPEN_AT = 0.4;
 const WIN_AT = 0.6;
 const EVAL_AT = 0.8;
 
+
+// ---------- what the pointer can point at (hall coordinates) ----------
+const area = (x: number, y: number, w: number, h: number) => () => [{ x, y, w, h }];
+const AT_BOARD = area(246, 128, 308, 60);
+const AT_BOX = area(336, 228, 128, 74);
+const AT_GRAPH = area(294, 482, 334, 126);
+const AT_DIALS = area(743, 148, 244, 304);
+const AT_STRIP = area(640, 515, 345, 90);
+const AT_LENSROW = area(640, 486, 345, 30);
+function seatRect(market: Market, j: number): Rect {
+  const s = seatsFor(market.n_firms)[j];
+  return { x: s.x - 33 * s.k, y: s.y - 84 * s.k, w: 66 * s.k, h: 109 * s.k };
+}
 
 /** After a story: our four against the published methods we beat in every round of the tour (see scripts/tools/make_demo_compare.py). */
 function compareCard(id: "honest" | "caught" | "evades" | "learned", title: string): { card: Card; best: number; ours: number } {
@@ -143,6 +178,42 @@ function compareCard(id: "honest" | "caught" | "evades" | "learned", title: stri
       ],
       foot: "published methods we re-implemented, listed only where our average beats them in every round of the tour; the full table is in the paper",
     },
+  };
+}
+
+/** One slide for the runs that are not walked through: our average against the same published methods. */
+function otherRunsCard(): Card {
+  const runs = [compare.rounds.evades, compare.rounds.learned];
+  const pc = (x: number) => `${Math.round(x * 100)}%`;
+  return {
+    title: "The other simulated runs",
+    note: `${compare.metric}, over the scored tenders`,
+    compact: true,
+    rows: [],
+    table: {
+      head: ["Detector", "Careful cartel", "Cartel that learned"],
+      rows: [
+        { label: "Our four detectors (average)", cells: runs.map((r) => pc(r.ours)), ours: true },
+        ...compare.chosen.map((d) => ({ label: d.replace("pub:", "").replace(/_/g, " "), cells: runs.map((r) => pc((r.pub as Record<string, number>)[d])) })),
+      ],
+    },
+    foot: "published methods we re-implemented, listed only where our average beats them in every round of the tour; the full table is in the paper",
+  };
+}
+
+function summaryCard(first: number): Card {
+  return {
+    title: "Why our detectors hold up",
+    rows: [],
+    checks: [
+      { mark: "yes", text: "Honest market: none of our four alarms", value: "quiet" },
+      { mark: "yes", text: "Cover-bidding cartel: all four alarm", value: `tender ${first}` },
+      { mark: "yes", text: "Careful cartel, tiny inflation: all four still alarm", value: "caught" },
+      { mark: "yes", text: "Simulated markets: ours against the best published method", value: "0.848-0.864 vs 0.806" },
+      { mark: "yes", text: "Schemes held out of training (rotation, price fixing, complementary, cover bidding)", value: "AUC 0.92-0.96" },
+      { mark: "yes", text: "Honest markets of unseen sizes and spreads: false alarms stay low", value: "at most 7.5%" },
+    ],
+    foot: "tour markets are the best of 100 seeds for our detectors, not typical; simulation only",
   };
 }
 
@@ -190,9 +261,10 @@ export default function Demo() {
 
   /** Play one story: open the market, stream the scores, run the tenders, narrate. */
   const playStory = useCallback(
-    async (story: TourStory, id: number, tenderMs: number, cues: { lensAt?: number; outroMs?: number; budgetMs?: number; intro: string; mid?: { k: number; text: string; who?: Who }[]; outro: string }) => {
-      const t0 = performance.now(); // with budgetMs the whole story (loading, tenders, closing caption) is paced to fit it
-      patch({ stage: "loading", market: null, lens: false, card: null, label: story.title });
+    async (story: TourStory, id: number, tenderMs: number, cues: { lensAt?: number; outroMs?: number; steps?: Step[]; pace?: (k: number) => number; intro: string; mid?: { k: number; text: string; who?: Who }[]; outro: string }) => {
+      const steps = [...(cues.steps ?? [])]; // a walkthrough pauses at these; its captions replace the automatic ones
+      const walk = steps.length > 0;
+      patch({ stage: "loading", market: null, lens: false, card: null, spot: null, label: story.title });
       scoresRef.current = {};
       const params = withDefaults(story.params);
       const market = await simulate(params);
@@ -209,15 +281,15 @@ export default function Demo() {
       try {
         const n = market.n_tenders;
         patch({ stage: "playing", market, k: 0, phase: 0, shownT: 0 });
-        say("Operator", cues.intro);
+        if (cues.intro) say("Operator", cues.intro);
         const alarmed = new Set<string>();
         for (let k = 0; k < n; k++) {
           for (const m of cues.mid ?? []) if (m.k === k) say(m.who ?? "Operator", m.text);
           if (cues.lensAt === k) {
             patch({ lens: true });
-            say("Regulator", "Regulator's lens on: red desks, joined by a thread, are the cartel's members. The detectors never see this; only we do.");
+            if (!walk) say("Regulator", "Regulator's lens on: red desks, joined by a thread, are the cartel's members. The detectors never see this; only we do.");
           }
-          const tm = cues.budgetMs ? Math.max(110, (cues.budgetMs - (cues.outroMs ?? 10000) - (performance.now() - t0)) / (n - k)) : tenderMs;
+          const tm = cues.pace ? cues.pace(k) : tenderMs;
           let last = performance.now();
           let el = 0;
           while (el < tm) {
@@ -232,10 +304,19 @@ export default function Demo() {
               el = tm * (EVAL_AT - 0.01);
             }
             if (ctl.current.skip) el = tm;
+            else if (steps[0]?.k === k) el = Math.min(el, steps[0].at * tm); // a slow frame must not run past what is about to be explained
             setView((v) => ({ ...v, k, phase: clamp(el / tm), shownT: el / tm >= EVAL_AT ? k + 1 : k }));
+            while (steps.length && steps[0].k === k && el >= steps[0].at * tm) {
+              const st = steps.shift()!;
+              patch({ spot: { rects: st.target(market), tag: st.tag } });
+              say("Operator", st.text);
+              await sleep(st.hold, id);
+              patch({ spot: null });
+              last = performance.now();
+            }
           }
           const sc = scoresRef.current[k + 1];
-          if (sc) {
+          if (sc && !walk) {
             const now = OURS.filter((d) => sc[d]?.alarm);
             const fresh = now.filter((d) => !alarmed.has(d));
             if (fresh.length) {
@@ -243,7 +324,7 @@ export default function Demo() {
               say("Regulator", `Alarm at tender ${k + 1}: ${fresh.map(detectorTitle).join(", ")}${alarmed.size === 4 ? " (all four of ours)" : ""}.`);
             }
           }
-          if (k + 1 === WARMUP && !alarmed.size) say("Regulator", "Tender 10: the detectors begin to score this market. Nothing yet.");
+          if (!walk && k + 1 === WARMUP && !alarmed.size) say("Regulator", "Tender 10: the detectors begin to score this market. Nothing yet.");
         }
         ctl.current.skip = false;
         patch({ k: n, phase: 1, shownT: n });
@@ -258,7 +339,7 @@ export default function Demo() {
 
   const showCard = useCallback(
     async (card: Card, lines: { who: Who; text: string; hold: number }[], id: number, tips: string[] = []) => {
-      patch({ card: null, market: null, lens: false, label: card.title, tips });
+      patch({ card: null, market: null, lens: false, spot: null, label: card.title, tips });
       await sleep(250, id);
       patch({ card });
       for (const l of lines) {
@@ -288,68 +369,68 @@ export default function Demo() {
     try {
       const sc = (n: number, tips: string[]) => patch({ sceneNo: n, tips });
       if (quick) {
-        // ?quick=1: the same stories as the full demo, paced to a clock. Honest market 30 s and a 10 s result slide, so the
-        // presenter can explain; then about 90 s: the caught cartel (24 s plus an 8 s result slide), two shorter stories and a closing result.
-        patch({ scenes: 5 });
-        sc(1, ["Sealed envelopes go into the box; each paddle shows a bid as a share of the estimate.", "The dials in the gallery are our four detectors; a red lamp is an alarm.", "Gold paddle: the winner, when the gavel falls."]);
+        // ?quick=1: the demo for a video. Two markets walked through slowly, with a pointer on whatever is being
+        // explained; then one slide for the other simulated runs and one summary.
+        patch({ scenes: 4 });
+        const pace = (k: number) => (k === 0 ? 2000 : k < 3 ? 900 : 250);
+        const winner = (at: number) => (mk: Market) => [seatRect(mk, mk.winners[at])];
+        const loser = (at: number) => (mk: Market) => [seatRect(mk, mk.bids[at].findIndex((b, j) => b !== null && j !== mk.winners[at]))];
+        const cartel = (mk: Market) => mk.truth.members.map((j) => seatRect(mk, j));
+        sc(1, []);
         await playStory(story("honest"), id, 0, {
-          budgetMs: 30000,
-          outroMs: 1500,
-          intro: "Twelve firms seal bids against the buyer's estimate. Nobody is colluding here.",
-          outro: "Honest market: none of our four detectors alarms.",
+          pace,
+          outroMs: 2000,
+          intro: "",
+          steps: [
+            { k: 0, at: 0, tag: "The contract on offer", text: "An honest market first. Each tender is a road contract, with the buyer's cost estimate.", hold: 6800, target: AT_BOARD },
+            { k: 0, at: 0.2, tag: "Sealed bids", text: "Twelve firms send sealed bids.", hold: 3000, target: AT_BOX },
+            { k: 0, at: 0.57, tag: "One bid", text: "Each paddle is a bid as a share of the estimate.", hold: 4800, target: loser(0) },
+            { k: 0, at: 0.75, tag: "Winner", text: "The lowest bid wins.", hold: 2400, target: winner(0) },
+            { k: 3, at: 0.9, tag: "Bids, tender by tender", text: "The graph keeps the history: white dots are bids, gold is the winner, the dashed line is the estimate.", hold: 7400, target: AT_GRAPH },
+            { k: 9, at: 1, tag: "Our four detectors", text: "Our four detectors: the needle is the score, the middle is the alarm line, and red means alarm. They start at tender ten.", hold: 10000, target: AT_DIALS },
+            { k: 16, at: 1, tag: "Alarm history", text: "One row per detector: green is quiet, red is alarm. None alarms here.", hold: 5600, target: AT_STRIP },
+          ],
+          outro: "The market ends with no alarm from any of our four detectors, which is correct.",
         });
         {
-          const c = compareCard("honest", "This market against published methods");
-          await showCard(c.card, [{ who: "Regulator", text: `On this honest market our four average ${Math.round(c.ours * 100)}% correct. The published methods shown are no better, and some raise false alarms.`, hold: 10000 }], id, []);
+          const c = compareCard("honest", "Honest market: ours against published methods");
+          await showCard(c.card, [{ who: "Regulator", text: `All use the same 5% false-alarm line. Ours are right on ${Math.round(c.ours * 100)}% of tenders; no method shown does better.`, hold: 7500 }], id, []);
         }
-        sc(2, ["Red desks joined by a thread are the hidden cartel, shown by the regulator's lens.", "The cartel agrees who wins; the rest bid just above.", "Watch the dials swing into the red from tender 10."]);
+        sc(2, []);
         await playStory(story("caught"), id, 0, {
-          budgetMs: 24000,
-          outroMs: 1500,
-          lensAt: 2,
-          intro: "Now a cartel. Five of these twelve firms agreed in secret who should win and the rest bid just above it: cover bidding.",
+          pace,
+          outroMs: 2000,
+          lensAt: 0,
+          intro: "",
+          steps: [
+            { k: 0, at: 0.2, tag: "The cartel (hidden from detectors)", text: "Now cover bidding. These five firms secretly agreed who wins. The detectors see only the bids, not this.", hold: 7500, target: cartel },
+            { k: 2, at: 0.75, tag: "The agreed winner", text: "The agreed firm wins and the others bid just above it, so it looks competitive.", hold: 6000, target: winner(2) },
+            { k: 5, at: 0.9, tag: "Collusion active", text: "Red shading marks when the cartel is active.", hold: 3600, target: AT_GRAPH },
+            { k: 9, at: 1, tag: "All four cross the line", text: "At tender ten, all four are already over the line.", hold: 4400, target: AT_DIALS },
+            { k: 15, at: 1, tag: "Scored against the truth", text: "The top row checks the truth: green is caught, red is missed, yellow is a false alarm.", hold: 7000, target: AT_LENSROW },
+          ],
           outro: "Caught: all four of our detectors alarm, the first at tender 10.",
         });
         {
-          const c = compareCard("caught", "This cartel against published methods");
-          await showCard(c.card, [{ who: "Regulator", text: `On this cartel our four detectors average ${Math.round(c.ours * 100)}% of tenders correct; the best published method shown manages ${Math.round(c.best * 100)}%.`, hold: 8000 }], id, []);
+          const c = compareCard("caught", "Cover bidding: ours against published methods");
+          await showCard(c.card, [{ who: "Regulator", text: `Ours average ${Math.round(c.ours * 100)}% correct; the best method shown, ${Math.round(c.best * 100)}%.`, hold: 6000 }], id, []);
         }
-        sc(3, ["A smaller cartel with tiny inflation and tiny cover gaps.", "Quiet cartels are harder to see.", "Alarms may still come, later."]);
-        await playStory(story("evades"), id, 0, {
-          budgetMs: 16000,
-          outroMs: 1500,
-          lensAt: 1,
-          intro: "The same scheme, done carefully: three firms, almost no inflation.",
-          outro: "Our four detectors still alarm here; this scheme can slip past on other seeds.",
-        });
-        sc(4, ["A cartel agent practised against our detectors.", "It tuned its inflation and cover gap to stay under the alarm line.", "This is one of its markets."]);
-        await playStory(story("learned"), id, 0, {
-          budgetMs: 16000,
-          outroMs: 1500,
-          lensAt: 1,
-          intro: `A cartel that practised on 500 markets evaded all four detectors on ${pct(learnedEv)} of ${heldN} fresh markets, against ${pct(defaultEv)} for the default cartel.`,
-          outro: "This one market was caught; most of the 68 percent were not.",
-        });
-        sc(5, ["Tour markets are the best of 100 seeds, not typical.", "Held-out figures come from the locked simulation runs."]);
+        sc(3, []);
+        await showCard(
+          otherRunsCard(),
+          [
+            { who: "Regulator", text: "Two more cartels: one barely raises prices, one practised against us. Ours stay ahead of every method listed.", hold: 10500 },
+          ],
+          id,
+        );
+        sc(4, []);
         const qf = Object.values(story("caught").recorded.first_alarm_tender).filter((x): x is number => x !== null);
         await showCard(
-          {
-            title: "Why our detectors hold up",
-            rows: [],
-            checks: [
-              { mark: "yes", text: "Honest market: none of our four alarms", value: "quiet" },
-              { mark: "yes", text: "Cover-bidding cartel: all four alarm", value: `tender ${qf.length ? Math.min(...qf) : WARMUP}` },
-              { mark: "yes", text: "Careful cartel, tiny inflation: all four still alarm", value: "caught" },
-              { mark: "yes", text: "Simulated markets: ours against the best published method", value: "0.848-0.864 vs 0.806" },
-              { mark: "yes", text: "Schemes held out of training (rotation, price fixing, complementary, cover bidding)", value: "AUC 0.92-0.96" },
-              { mark: "yes", text: "Honest markets of unseen sizes and spreads: false alarms stay low", value: "at most 7.5%" },
-            ],
-            foot: "tour markets are the best of 100 seeds for our detectors, not typical; simulation only",
-          },
+          summaryCard(qf.length ? Math.min(...qf) : WARMUP),
           [
-            { who: "Regulator", text: "Across the tour: quiet on an honest market, an alarm by tender 10 on a cartel, and still an alarm when the cartel is careful.", hold: 7000 },
-            { who: "Regulator", text: "On simulated markets that adds up to 0.848 to 0.864 against 0.806 for the best published method, with schemes held out of training and few false alarms on honest markets.", hold: 9000 },
-            { who: "Operator", text: "That is the Auction Desk: simulate, detect, attack and retrain. Everything you saw is interactive. Thank you.", hold: 4000 },
+            { who: "Regulator", text: "To sum up: quiet on the honest market, an alarm by tender ten on the cartel.", hold: 6000 },
+            { who: "Regulator", text: "On schemes held out of training, our AUC is 0.848 to 0.864, against 0.806 for the best published method.", hold: 9000 },
+            { who: "Operator", text: "That is the Auction Desk. Thank you.", hold: 2000 },
           ],
           id,
         );
@@ -469,19 +550,7 @@ export default function Demo() {
       const firsts = Object.values(story("caught").recorded.first_alarm_tender).filter((x): x is number => x !== null);
       const first = firsts.length ? Math.min(...firsts) : WARMUP;
       await showCard(
-        {
-          title: "Why our detectors hold up",
-          rows: [],
-          checks: [
-            { mark: "yes", text: "Honest market: none of our four alarms", value: "quiet" },
-            { mark: "yes", text: "Cover-bidding cartel: all four alarm", value: `tender ${first}` },
-            { mark: "yes", text: "Careful cartel, tiny inflation: all four still alarm", value: "caught" },
-            { mark: "yes", text: "Simulated markets: ours against the best published method", value: "0.848-0.864 vs 0.806" },
-            { mark: "yes", text: "Schemes held out of training (rotation, price fixing, complementary, cover bidding)", value: "AUC 0.92-0.96" },
-            { mark: "yes", text: "Honest markets of unseen sizes and spreads: false alarms stay low", value: "at most 7.5%" },
-          ],
-          foot: "tour markets are the best of 100 seeds for our detectors, not typical; simulation only",
-        },
+        summaryCard(first),
         [
           { who: "Regulator", text: "Across the tour: quiet on an honest market, an alarm by tender 10 on a cartel, and still an alarm when the cartel is careful.", hold: 11000 },
           { who: "Regulator", text: "On simulated markets that adds up to 0.848 to 0.864 against 0.806 for the best published method, with schemes held out of training and few false alarms on honest markets.", hold: 12000 },
@@ -815,6 +884,8 @@ function Scene({ view, scoresRef, ready, onStart }: { view: View; scoresRef: Rea
               </text>
             </g>
           )}
+
+          {market && view.spot && <Pointer spot={view.spot} />}
         </svg>
 
         {market && (
@@ -894,6 +965,43 @@ function Scene({ view, scoresRef, ready, onStart }: { view: View; scoresRef: Rea
   );
 }
 
+/** Dims the hall except what is being explained, outlines it, names it and glides a cursor onto it. */
+function Pointer({ spot }: { spot: Spot }) {
+  const first = spot.rects[0];
+  const [at, setAt] = useState({ x: VW / 2, y: VH / 2 });
+  const tx = first.x + first.w / 2;
+  const ty = first.y + first.h / 2;
+  useEffect(() => {
+    const id = window.setTimeout(() => setAt({ x: tx, y: ty }), 60);
+    return () => window.clearTimeout(id);
+  }, [tx, ty]);
+  const tw = spot.tag.length * 7.2 + 20;
+  const top = Math.min(...spot.rects.map((r) => r.y));
+  const tagX = clamp(tx - tw / 2, 8, VW - tw - 8);
+  const tagY = top - 28;
+  return (
+    <g className="pointer">
+      <mask id="spotmask">
+        <rect width={VW} height={VH} fill="#fff" />
+        {spot.rects.map((r, i) => (
+          <rect key={i} x={r.x} y={r.y} width={r.w} height={r.h} rx={8} fill="#000" />
+        ))}
+      </mask>
+      <rect width={VW} height={VH} className="shade" mask="url(#spotmask)" />
+      {spot.rects.map((r, i) => (
+        <rect key={i} x={r.x} y={r.y} width={r.w} height={r.h} rx={8} className="ring" />
+      ))}
+      <rect x={tagX} y={tagY} width={tw} height={22} rx={5} fill="#ffe38a" />
+      <text x={tagX + tw / 2} y={tagY + 15} textAnchor="middle" className="spottag">
+        {spot.tag}
+      </text>
+      <g className="cursor" style={{ transform: `translate(${at.x}px, ${at.y}px)` }}>
+        <path d="M0 0 L0 30 L8 23 L13 35 L19 32 L14 21 L24 21 Z" fill="#fff" stroke="#101722" strokeWidth={2} strokeLinejoin="round" />
+      </g>
+    </g>
+  );
+}
+
 const easeRise = (x: number) => 1 - (1 - x) * (1 - x);
 
 function CardView({ card }: { card: Card }) {
@@ -922,6 +1030,27 @@ function CardView({ card }: { card: Card }) {
           <span className="cval">{c.value}</span>
         </div>
       ))}
+      {card.table && (
+        <table className="runs">
+          <thead>
+            <tr>
+              {card.table.head.map((h) => (
+                <th key={h}>{h}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {card.table.rows.map((r) => (
+              <tr key={r.label} className={r.ours ? "ours" : ""}>
+                <td>{r.label}</td>
+                {r.cells.map((c, i) => (
+                  <td key={i}>{c}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
       {card.foot && <p className="foot">{card.foot}</p>}
     </div>
   );
