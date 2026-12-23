@@ -177,3 +177,13 @@ paper/               paper.tex, References.bib, aamas.cls, figures/, the compile
 
 To rebuild it, open the folder as an Overleaf project (or run `pdflatex` and `bibtex` on `paper.tex`). It also needs
 `ACM-Reference-Format.bst`, which comes with the official AAMAS template and is not included here.
+
+## Authors
+
+Lohit Vijayabaskar,
+Tarun Pradeep Krishnamurthy,
+Jayati Deshmukh
+
+Birla Institute of Technology and
+Science, Pilani, Hyderabad Campus
+Hyderabad, India
